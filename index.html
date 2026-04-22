@@ -322,9 +322,149 @@ h1,h2,h3,h4{font-family:'Nunito',sans-serif}
   .quiz-options{grid-template-columns:1fr}
   .edit-row{grid-template-columns:1fr}
 }
+
+/* ===== DARK MODE ===== */
+body.dark{--bg:#0f1117;--surface:#1a1d2e;--surface2:#242738;--primary:#6c8eff;--primary-dark:#4361ee;--secondary:#a855f7;--text:#e8eaf6;--text2:#b0b8d0;--text3:#6b7a99;--border:#2a2f45;--shadow:0 4px 24px rgba(0,0,0,.4);--shadow2:0 8px 40px rgba(0,0,0,.6);--coin:#f5b800;--coin-dark:#f5b800;--green:#06d6a0;--accent:#ff6b6b}
+body.dark .login-card{background:#1a1d2e;color:#e8eaf6}
+body.dark .form-group input{background:#242738;color:#e8eaf6;border-color:#2a2f45}
+body.dark .tab-btn.active{background:#242738;color:var(--primary)}
+body.dark .tab-switch{background:#0f1117}
+
+/* ===== RANKED MODE ===== */
+.rank-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:.03em}
+.rank-bronze{background:linear-gradient(135deg,#cd7f32,#a0522d);color:#fff}
+.rank-silver{background:linear-gradient(135deg,#c0c0c0,#808080);color:#fff}
+.rank-gold{background:linear-gradient(135deg,#ffd700,#ff8c00);color:#fff}
+.rank-diamond{background:linear-gradient(135deg,#b9f2ff,#00bcd4);color:#0a3040}
+.rank-master{background:linear-gradient(135deg,#9c27b0,#e91e63);color:#fff;animation:rankPulse 2s ease infinite}
+@keyframes rankPulse{0%,100%{box-shadow:0 0 6px rgba(156,39,176,.5)}50%{box-shadow:0 0 16px rgba(233,30,99,.8)}}
+.rank-progress{height:8px;background:var(--border);border-radius:20px;overflow:hidden;margin-top:6px}
+.rank-progress-fill{height:100%;border-radius:20px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+
+/* ===== MISSIONS ===== */
+.mission-card{background:var(--surface);border-radius:var(--radius);border:1.5px solid var(--border);padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:all .2s}
+.mission-card.completed{border-color:var(--green);background:linear-gradient(135deg,#e6faf4,var(--surface))}
+.mission-card.claimable{border-color:var(--coin);background:linear-gradient(135deg,#fffbe6,var(--surface));cursor:pointer;animation:missionPulse 1.5s ease infinite}
+@keyframes missionPulse{0%,100%{box-shadow:0 0 0 rgba(245,184,0,0)}50%{box-shadow:0 0 12px rgba(245,184,0,.4)}}
+.mission-icon{font-size:28px;margin-bottom:6px}
+.mission-name{font-weight:800;font-size:14px;color:var(--text)}
+.mission-desc{font-size:12px;color:var(--text3);margin-top:2px}
+.mission-prog{height:5px;background:var(--border);border-radius:20px;overflow:hidden;margin-top:8px}
+.mission-prog-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:20px;transition:width .5s ease}
+.mission-reward{font-size:11px;font-weight:700;color:var(--coin-dark);margin-top:6px}
+.mission-tabs{display:flex;gap:6px;margin-bottom:18px}
+.mission-tab{padding:7px 16px;border-radius:20px;border:1.5px solid var(--border);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer;color:var(--text2);transition:all .15s;font-family:'Space Grotesk',sans-serif}
+.mission-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* ===== LOOT BOXES ===== */
+.crate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.crate-card{border-radius:var(--radius);padding:20px 14px;text-align:center;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.crate-card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:var(--shadow2)}
+.crate-card.common-crate{background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border:2px solid #81c784}
+.crate-card.rare-crate{background:linear-gradient(135deg,#e3f2fd,#bbdefb);border:2px solid #42a5f5}
+.crate-card.epic-crate{background:linear-gradient(135deg,#f3e5f5,#e1bee7);border:2px solid #ba68c8;animation:epicShimmer 3s ease infinite}
+.crate-card.legendary-crate{background:linear-gradient(135deg,#fff8e1,#ffecb3);border:2px solid #ffd54f;animation:legendShimmer 2s ease infinite}
+.crate-card.mythic-crate{background:linear-gradient(135deg,#0d0d2b,#4a148c);border:2px solid #ea80fc;animation:mythicShimmer 1.5s ease infinite}
+.crate-card.brainrot-crate{background:linear-gradient(135deg,#263238,#37474f);border:2px solid #90a4ae;animation:epicShimmer 2s ease infinite}
+.crate-card.mystery-crate{background:linear-gradient(135deg,#1a237e,#311b92);border:2px solid #7c4dff;animation:legendShimmer 3s ease infinite}
+.crate-card.god-crate{background:linear-gradient(135deg,#000,#1a237e,#4a148c);border:3px solid #ea80fc;animation:mythicShimmer 1s ease infinite;box-shadow:0 0 30px rgba(234,128,252,.5)}
+@keyframes mythicShimmer{0%,100%{box-shadow:0 0 12px rgba(234,128,252,.5)}50%{box-shadow:0 0 30px rgba(124,77,255,.9)}}
+@keyframes epicShimmer{0%,100%{box-shadow:0 0 8px rgba(186,104,200,.3)}50%{box-shadow:0 0 20px rgba(186,104,200,.7)}}
+@keyframes legendShimmer{0%,100%{box-shadow:0 0 10px rgba(255,213,79,.4)}50%{box-shadow:0 0 24px rgba(255,152,0,.8)}}
+.crate-icon{font-size:48px;margin-bottom:8px;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15))}
+.crate-name{font-weight:900;font-size:15px;color:var(--text)}
+.crate-cost{font-size:13px;font-weight:700;color:var(--coin-dark);margin-top:6px}
+.crate-odds{font-size:10px;color:var(--text3);margin-top:4px}
+
+/* ===== LOOT BOX OPENING ANIMATION ===== */
+.loot-overlay{position:fixed;inset:0;background:rgba(5,5,20,.85);z-index:4000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.loot-overlay.show{display:flex}
+.loot-box-anim{text-align:center;animation:lootDrop .5s cubic-bezier(.4,0,.2,1)}
+@keyframes lootDrop{0%{transform:scale(.3) translateY(-100px);opacity:0}70%{transform:scale(1.1) translateY(10px)}100%{transform:scale(1) translateY(0);opacity:1}}
+.loot-icon-big{font-size:100px;display:block;margin-bottom:20px;animation:lootSpin 1s ease forwards}
+@keyframes lootSpin{0%{transform:rotate(-20deg) scale(.5);opacity:0}60%{transform:rotate(5deg) scale(1.15)}100%{transform:rotate(0) scale(1);opacity:1}}
+.loot-reveal{font-size:56px;display:block;animation:lootReveal .4s cubic-bezier(.4,0,.2,1) .8s both}
+@keyframes lootReveal{0%{transform:scale(0);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+.loot-rarity-text{font-size:14px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-top:8px;animation:fadeIn .3s ease 1.2s both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.loot-name{font-size:24px;font-weight:900;font-family:'Nunito',sans-serif;color:#fff;margin-top:6px;animation:fadeIn .3s ease 1.4s both}
+
+/* ===== SPIN WHEEL ===== */
+.spin-container{position:relative;width:280px;height:280px;margin:0 auto 20px}
+.spin-wheel{width:100%;height:100%;border-radius:50%;position:relative;transition:transform 4s cubic-bezier(.17,.67,.12,.99);border:6px solid var(--border);box-shadow:0 0 30px rgba(67,97,238,.3),inset 0 0 20px rgba(0,0,0,.1)}
+.spin-pointer{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:28px;z-index:10;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.spin-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;background:var(--surface);border-radius:50%;border:3px solid var(--border);z-index:5;display:flex;align-items:center;justify-content:center;font-size:16px}
+
+/* ===== PRESSURE MODE ===== */
+.pressure-active .quiz-timer-fill{animation:pressurePulse .5s ease infinite}
+@keyframes pressurePulse{0%,100%{opacity:1}50%{opacity:.6}}
+.pressure-banner{background:linear-gradient(135deg,#e63946,#ff006e);color:#fff;border-radius:10px;padding:8px 16px;font-size:12px;font-weight:800;text-align:center;margin-bottom:12px;animation:pressureFlash 1s ease infinite}
+@keyframes pressureFlash{0%,100%{opacity:1}50%{opacity:.7}}
+
+/* ===== CRITICAL ANSWER ===== */
+.critical-overlay{position:fixed;inset:0;pointer-events:none;z-index:3500;display:flex;align-items:center;justify-content:center}
+.critical-text{font-family:'Nunito',sans-serif;font-size:80px;font-weight:900;color:#f5b800;text-shadow:0 0 30px rgba(245,184,0,.8),0 4px 0 rgba(0,0,0,.3);animation:criticalAnim .8s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
+@keyframes criticalAnim{0%{transform:scale(0) rotate(-15deg);opacity:0}40%{transform:scale(1.3) rotate(3deg);opacity:1}70%{transform:scale(.95) rotate(-1deg)}85%{transform:scale(1.05)}100%{transform:scale(1) translateY(-40px);opacity:0}}
+
+/* ===== COMBO UPGRADE ===== */
+.combo-fire .combo-pip.lit{animation:firePip .3s ease}
+@keyframes firePip{0%{transform:scale(1.4)}100%{transform:scale(1.2)}}
+.streak-5{background:linear-gradient(135deg,#ff6b6b,#ff8c00)!important}
+.streak-10{background:linear-gradient(135deg,#a855f7,#3b82f6)!important;animation:lightningBg .5s ease infinite}
+@keyframes lightningBg{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
+
+/* ===== ROTATING SHOP ===== */
+.shop-timer{background:linear-gradient(135deg,#1a1a2e,#16213e);color:#e8eaf6;border-radius:var(--radius-sm);padding:10px 16px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.shop-timer-count{font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;color:var(--coin)}
+.limited-badge{background:linear-gradient(135deg,#e63946,#ff006e);color:#fff;font-size:9px;font-weight:900;padding:2px 6px;border-radius:6px;text-transform:uppercase;letter-spacing:.06em;position:absolute;top:5px;right:5px}
+
+/* ===== STATS PAGE ===== */
+.stat-bar-wrap{margin-bottom:14px}
+.stat-bar-label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px;color:var(--text2)}
+.stat-bar-track{height:8px;background:var(--border);border-radius:20px;overflow:hidden}
+.stat-bar-fill{height:100%;border-radius:20px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+
+/* ===== PRESTIGE ===== */
+.prestige-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#7c4dff,#e91e63);color:#fff;font-size:11px;font-weight:900;padding:3px 10px;border-radius:20px}
+
+/* ===== COIN ANIMATION ===== */
+.coin-fly{position:fixed;pointer-events:none;z-index:9999;font-size:20px;animation:coinFly 1s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes coinFly{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-120px) scale(.3);opacity:0}}
+
+/* ===== XP BAR ANIMATION ===== */
+.xp-bar-fill.filling{animation:xpFill .8s cubic-bezier(.4,0,.2,1)}
+@keyframes xpFill{0%{filter:brightness(1.5)}100%{filter:brightness(1)}}
+
+/* ===== SCREEN SHAKE ===== */
+@keyframes screenShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.shake{animation:screenShake .3s ease}
+
+/* ===== ABILITY BADGE ===== */
+.ability-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;margin-top:4px;display:inline-block}
 </style>
 </head>
 <body>
+
+
+<!-- LOOT OVERLAY -->
+<div class="loot-overlay" id="lootOverlay">
+  <div class="loot-box-anim" id="lootBoxAnim">
+    <span class="loot-icon-big" id="lootBoxIcon">📦</span>
+    <div id="lootRevealWrap" style="display:none">
+      <span class="loot-reveal" id="lootRevealEmoji">🐱</span>
+      <div class="loot-rarity-text" id="lootRevealRarity">COMMON</div>
+      <div class="loot-name" id="lootRevealName">Cat</div>
+      <div style="margin-top:20px">
+        <button class="btn btn-primary" onclick="closeLootOverlay()">Awesome! 🎉</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CRITICAL OVERLAY -->
+<div class="critical-overlay hidden" id="criticalOverlay">
+  <div class="critical-text">⚡ CRITICAL!</div>
+</div>
 
 <!-- LEVEL UP OVERLAY -->
 <div class="levelup-overlay" id="lvlOverlay">
@@ -385,6 +525,11 @@ h1,h2,h3,h4{font-family:'Nunito',sans-serif}
       <button class="nav-item" data-page="collection" onclick="navTo('collection')"><span class="icon">🐾</span><span>Collection</span></button>
       <button class="nav-item" data-page="achievements" onclick="navTo('achievements')"><span class="icon">🏅</span><span>Achievements</span><span class="nbadge hidden" id="achBadge">!</span></button>
       <button class="nav-item" data-page="profile" onclick="navTo('profile')"><span class="icon">👤</span><span>Profile</span></button>
+      <button class="nav-item" data-page="missions" onclick="navTo('missions')"><span class="icon">🎯</span><span>Missions</span><span class="nbadge hidden" id="missionBadge">!</span></button>
+      <button class="nav-item" data-page="ranked" onclick="navTo('ranked')"><span class="icon">⚔️</span><span>Ranked</span></button>
+      <button class="nav-item" data-page="crates" onclick="navTo('crates')"><span class="icon">📦</span><span>Crates</span></button>
+      <button class="nav-item" data-page="spin" onclick="navTo('spin')"><span class="icon">🎡</span><span>Spin</span></button>
+      <button class="nav-item" data-page="stats" onclick="navTo('stats')"><span class="icon">📊</span><span>Stats</span></button>
       <button class="nav-item hidden" data-page="admin" id="adminBtn" onclick="navTo('admin')"><span class="icon">⚙️</span><span>Admin</span><span class="nbadge">A</span></button>
     </nav>
     <div class="sidebar-bottom">
@@ -554,6 +699,13 @@ h1,h2,h3,h4{font-family:'Nunito',sans-serif}
         <button class="lb-tab" onclick="switchShopTab('powerups',this)">⚡ Power-ups</button>
       </div>
       <div id="shopCharsSection">
+        <div id="dailyShopBanner" style="background:linear-gradient(135deg,#1a1a2e,#16213e);color:#e8eaf6;border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-size:12px;font-weight:800;color:var(--coin)">🔄 DAILY FEATURED — 30-50% OFF!</div>
+            <div id="featuredCharsWrap" style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap"></div>
+          </div>
+          <div style="font-size:11px;color:#6b7a99;text-align:right">Resets<br>daily</div>
+        </div>
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
           <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--coin-dark)">🪙 <span id="shopCoins">0</span></div>
           <div style="color:var(--text3);font-size:12px">Combos multiply coin earnings!</div>
@@ -596,8 +748,10 @@ h1,h2,h3,h4{font-family:'Nunito',sans-serif}
     <!-- PROFILE -->
     <div class="page" id="page-profile">
       <div class="page-header"><div><div class="page-title">👤 Profile</div></div>
-        <div style="display:flex;gap:8px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-secondary btn-sm" onclick="toggleDarkMode()">🌙 Dark Mode</button>
           <button class="btn btn-secondary btn-sm" onclick="openEditProfile()">✏️ Edit Profile</button>
+          <button class="btn btn-secondary btn-sm" onclick="doPrestige()" id="prestigeBtn" style="display:none">⭐ Prestige</button>
           <button class="btn btn-danger btn-sm" onclick="doLogout()">Sign Out</button>
         </div>
       </div>
@@ -684,6 +838,71 @@ h1,h2,h3,h4{font-family:'Nunito',sans-serif}
         </div>
       </div>
     </div>
+
+    <!-- MISSIONS -->
+    <div class="page" id="page-missions">
+      <div class="page-header"><div><div class="page-title">🎯 Missions</div><div class="page-subtitle">Complete missions to earn coins and XP</div></div><div id="missionRefreshTimer" style="font-size:12px;color:var(--text3);font-weight:700"></div></div>
+      <div class="mission-tabs">
+        <button class="mission-tab active" onclick="switchMissionTab('daily',this)">📅 Daily</button>
+        <button class="mission-tab" onclick="switchMissionTab('weekly',this)">📆 Weekly</button>
+      </div>
+      <div id="missionGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px"></div>
+    </div>
+
+    <!-- RANKED -->
+    <div class="page" id="page-ranked">
+      <div class="page-header"><div><div class="page-title">⚔️ Ranked Mode</div><div class="page-subtitle">Compete for rank — Bronze to Master</div></div></div>
+      <div class="grid-2" style="margin-bottom:20px">
+        <div class="card" style="text-align:center">
+          <div id="myRankDisplay" style="padding:16px 0"></div>
+          <div id="myRankProgress"></div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:14px">🏆 Rank Tiers</h3>
+          <div id="rankTiers"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:20px">
+        <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">🤖 Choose your opponent</h3>
+        <div id="aiOpponentGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px"></div>
+      </div>
+      <div class="card hidden" id="rankedResultCard"></div>
+    </div>
+
+    <!-- CRATES -->
+    <div class="page" id="page-crates">
+      <div class="page-header">
+        <div><div class="page-title">📦 Loot Crates</div><div class="page-subtitle">Open crates for random rewards</div></div>
+        <div style="display:flex;align-items:center;gap:6px;font-weight:800;font-size:16px;color:var(--coin-dark)">🪙 <span id="crateCoins">0</span></div>
+      </div>
+      <div class="crate-grid" id="crateGrid"></div>
+    </div>
+
+    <!-- SPIN WHEEL -->
+    <div class="page" id="page-spin">
+      <div class="page-header"><div><div class="page-title">🎡 Daily Spin</div><div class="page-subtitle">Free spin every 24 hours</div></div></div>
+      <div class="card" style="text-align:center;padding:32px">
+        <div class="spin-container">
+          <div class="spin-pointer">▼</div>
+          <canvas id="wheelCanvas" width="280" height="280" style="border-radius:50%"></canvas>
+          <div class="spin-center">🎯</div>
+        </div>
+        <div id="spinStatus" style="margin-bottom:16px;font-size:14px;color:var(--text3);font-weight:600"></div>
+        <button class="btn btn-primary btn-lg" id="spinBtn" onclick="doSpin()">🎡 SPIN!</button>
+        <div id="spinResult" style="margin-top:20px;font-size:16px;font-weight:700;min-height:24px"></div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="page" id="page-stats">
+      <div class="page-header"><div><div class="page-title">📊 Stats</div><div class="page-subtitle">Your performance breakdown</div></div></div>
+      <div class="grid-2" style="margin-bottom:20px">
+        <div class="card" id="statsOverview"></div>
+        <div class="card" id="statsBest"></div>
+      </div>
+      <div class="card" id="statsBreakdown"></div>
+    </div>
+
   </main>
 </div>
 <div class="toast-wrap" id="toastWrap"></div>
@@ -752,6 +971,157 @@ const CHARS=[
   {id:'galaxy', emoji:'🌌',name:'Galaxy',    rarity:'mythic',   cost:10000,bg:'#0d0d2b',border:'#7c4dff'},
   {id:'crown',  emoji:'👑',name:'King',      rarity:'mythic',   cost:12000,bg:'#f57f17',border:'#ff6f00'},
   {id:'god',    emoji:'⚡',name:'Zeus',      rarity:'mythic',   cost:15000,bg:'#1a237e',border:'#7c4dff'},
+
+  // === COMMON — Animals ===
+  {id:'mouse',    emoji:'🐭',name:'Mouse',       rarity:'common',   cost:50,  bg:'#e0e0e0',border:'#9e9e9e'},
+  {id:'hamster',  emoji:'🐹',name:'Hamster',     rarity:'common',   cost:50,  bg:'#ffccbc',border:'#ff7043'},
+  {id:'rabbit',   emoji:'🐰',name:'Bunny',       rarity:'common',   cost:50,  bg:'#f8bbd0',border:'#e91e63'},
+  {id:'chick',    emoji:'🐥',name:'Chick',       rarity:'common',   cost:50,  bg:'#fff9c4',border:'#f9a825'},
+  {id:'frog',     emoji:'🐸',name:'Frog',        rarity:'common',   cost:60,  bg:'#c8e6c9',border:'#388e3c'},
+  {id:'snail',    emoji:'🐌',name:'Snail',       rarity:'common',   cost:60,  bg:'#d7ccc8',border:'#795548'},
+  {id:'bug',      emoji:'🐛',name:'Caterpillar', rarity:'common',   cost:60,  bg:'#dcedc8',border:'#7cb342'},
+  {id:'bee',      emoji:'🐝',name:'Bee',         rarity:'common',   cost:70,  bg:'#fff9c4',border:'#f57f17'},
+  {id:'ladybug',  emoji:'🐞',name:'Ladybug',     rarity:'common',   cost:70,  bg:'#ffcdd2',border:'#c62828'},
+  {id:'butterfly',emoji:'🦋',name:'Butterfly',   rarity:'common',   cost:80,  bg:'#e8eaf6',border:'#5c6bc0'},
+  {id:'fish',     emoji:'🐟',name:'Fish',        rarity:'common',   cost:80,  bg:'#b3e5fc',border:'#0288d1'},
+  {id:'turtle',   emoji:'🐢',name:'Turtle',      rarity:'common',   cost:80,  bg:'#c8e6c9',border:'#2e7d32'},
+  {id:'hedgehog', emoji:'🦔',name:'Hedgehog',    rarity:'common',   cost:80,  bg:'#d7ccc8',border:'#6d4c41'},
+  {id:'duck',     emoji:'🦆',name:'Duck',        rarity:'common',   cost:80,  bg:'#fff9c4',border:'#f9a825'},
+  {id:'sloth',    emoji:'🦥',name:'Sloth',       rarity:'common',   cost:90,  bg:'#efebe9',border:'#8d6e63'},
+  {id:'otter',    emoji:'🦦',name:'Otter',       rarity:'common',   cost:90,  bg:'#d7ccc8',border:'#5d4037'},
+  {id:'skunk',    emoji:'🦨',name:'Skunk',       rarity:'common',   cost:90,  bg:'#e0e0e0',border:'#424242'},
+  {id:'rooster',  emoji:'🐓',name:'Rooster',     rarity:'common',   cost:90,  bg:'#ffccbc',border:'#e64a19'},
+  {id:'swan',     emoji:'🦢',name:'Swan',        rarity:'common',   cost:90,  bg:'#f5f5f5',border:'#bdbdbd'},
+  {id:'flamingo', emoji:'🦩',name:'Flamingo',    rarity:'common',   cost:100, bg:'#fce4ec',border:'#e91e63'},
+
+  // === RARE — Animals & Nature ===
+  {id:'fox2',     emoji:'🦊',name:'Fox',         rarity:'rare',     cost:200, bg:'#ffe0b2',border:'#e65100'},
+  {id:'wolf',     emoji:'🐺',name:'Wolf',        rarity:'rare',     cost:220, bg:'#b0bec5',border:'#37474f'},
+  {id:'bear2',    emoji:'🐻',name:'Bear',        rarity:'rare',     cost:220, bg:'#d7ccc8',border:'#4e342e'},
+  {id:'koala',    emoji:'🐨',name:'Koala',       rarity:'rare',     cost:220, bg:'#eceff1',border:'#607d8b'},
+  {id:'panda',    emoji:'🐼',name:'Panda',       rarity:'rare',     cost:240, bg:'#f5f5f5',border:'#212121'},
+  {id:'tiger2',   emoji:'🐯',name:'Tiger',       rarity:'rare',     cost:240, bg:'#ffe0b2',border:'#e65100'},
+  {id:'lion2',    emoji:'🦁',name:'Lion',        rarity:'rare',     cost:240, bg:'#fff9c4',border:'#f57f17'},
+  {id:'elephant2',emoji:'🐘',name:'Elephant',    rarity:'rare',     cost:260, bg:'#eceff1',border:'#78909c'},
+  {id:'hippo',    emoji:'🦛',name:'Hippo',       rarity:'rare',     cost:260, bg:'#cfd8dc',border:'#607d8b'},
+  {id:'rhino',    emoji:'🦏',name:'Rhino',       rarity:'rare',     cost:260, bg:'#d7ccc8',border:'#6d4c41'},
+  {id:'giraffe2', emoji:'🦒',name:'Giraffe',     rarity:'rare',     cost:280, bg:'#fff9c4',border:'#f57f17'},
+  {id:'zebra',    emoji:'🦓',name:'Zebra',       rarity:'rare',     cost:280, bg:'#f5f5f5',border:'#212121'},
+  {id:'gorilla',  emoji:'🦍',name:'Gorilla',     rarity:'rare',     cost:300, bg:'#424242',border:'#212121'},
+  {id:'camel',    emoji:'🐪',name:'Camel',       rarity:'rare',     cost:300, bg:'#ffe0b2',border:'#e65100'},
+  {id:'peacock',  emoji:'🦚',name:'Peacock',     rarity:'rare',     cost:320, bg:'#e0f7fa',border:'#00838f'},
+  {id:'parrot',   emoji:'🦜',name:'Parrot',      rarity:'rare',     cost:320, bg:'#c8e6c9',border:'#2e7d32'},
+  {id:'toucan',   emoji:'🦜',name:'Toucan',      rarity:'rare',     cost:320, bg:'#fff9c4',border:'#f57f17'},
+  {id:'bat',      emoji:'🦇',name:'Bat',         rarity:'rare',     cost:300, bg:'#311b92',border:'#7c4dff'},
+  {id:'scorpion', emoji:'🦂',name:'Scorpion',    rarity:'rare',     cost:300, bg:'#bf360c',border:'#ff6d00'},
+  {id:'crab2',    emoji:'🦀',name:'Crab',        rarity:'rare',     cost:280, bg:'#ffcdd2',border:'#c62828'},
+
+  // === RARE — People & Jobs ===
+  {id:'cowboy',   emoji:'🤠',name:'Cowboy',      rarity:'rare',     cost:300, bg:'#ffe0b2',border:'#bf360c'},
+  {id:'chef',     emoji:'👨‍🍳',name:'Chef',        rarity:'rare',     cost:300, bg:'#f5f5f5',border:'#bdbdbd'},
+  {id:'astronaut',emoji:'👨‍🚀',name:'Astronaut',   rarity:'rare',     cost:350, bg:'#e3f2fd',border:'#1976d2'},
+  {id:'scientist',emoji:'🧪',name:'Scientist',   rarity:'rare',     cost:320, bg:'#e8eaf6',border:'#3949ab'},
+  {id:'artist',   emoji:'🎨',name:'Artist',      rarity:'rare',     cost:300, bg:'#fce4ec',border:'#d81b60'},
+  {id:'musician', emoji:'🎸',name:'Rockstar',    rarity:'rare',     cost:300, bg:'#1a237e',border:'#7c4dff'},
+  {id:'detective',emoji:'🕵️',name:'Detective',   rarity:'rare',     cost:320, bg:'#263238',border:'#546e7a'},
+  {id:'doctor',   emoji:'🩺',name:'Doctor',      rarity:'rare',     cost:300, bg:'#e3f2fd',border:'#0288d1'},
+  {id:'builder',  emoji:'👷',name:'Builder',     rarity:'rare',     cost:280, bg:'#fff9c4',border:'#f57f17'},
+  {id:'farmer',   emoji:'🧑‍🌾',name:'Farmer',      rarity:'rare',     cost:280, bg:'#dcedc8',border:'#558b2f'},
+
+  // === EPIC — Fantasy & Monsters ===
+  {id:'demon',    emoji:'😈',name:'Demon',       rarity:'epic',     cost:600, bg:'#4a148c',border:'#aa00ff'},
+  {id:'angel',    emoji:'😇',name:'Angel',       rarity:'epic',     cost:600, bg:'#fff9c4',border:'#ffd600'},
+  {id:'goblin',   emoji:'👺',name:'Goblin',      rarity:'epic',     cost:550, bg:'#1b5e20',border:'#00c853'},
+  {id:'troll',    emoji:'🧌',name:'Troll',       rarity:'epic',     cost:550, bg:'#33691e',border:'#76ff03'},
+  {id:'elf',      emoji:'🧝',name:'Elf',         rarity:'epic',     cost:600, bg:'#e8f5e9',border:'#2e7d32'},
+  {id:'orc',      emoji:'👹',name:'Orc',         rarity:'epic',     cost:580, bg:'#388e3c',border:'#00e676'},
+  {id:'werewolf', emoji:'🐺',name:'Werewolf',    rarity:'epic',     cost:650, bg:'#212121',border:'#757575'},
+  {id:'witch2',   emoji:'🧙‍♀️',name:'Witch',       rarity:'epic',     cost:650, bg:'#4a148c',border:'#ce93d8'},
+  {id:'genie2',   emoji:'🧞',name:'Genie',       rarity:'epic',     cost:700, bg:'#01579b',border:'#29b6f6'},
+  {id:'mermaid2', emoji:'🧜',name:'Mermaid',     rarity:'epic',     cost:700, bg:'#006064',border:'#00e5ff'},
+  {id:'centaur',  emoji:'🧙',name:'Centaur',     rarity:'epic',     cost:680, bg:'#bf360c',border:'#ff6d00'},
+  {id:'minotaur', emoji:'🐮',name:'Minotaur',    rarity:'epic',     cost:680, bg:'#4e342e',border:'#ff8a65'},
+  {id:'medusa',   emoji:'🐍',name:'Medusa',      rarity:'epic',     cost:700, bg:'#1b5e20',border:'#76ff03'},
+  {id:'cyclops',  emoji:'👁️',name:'Cyclops',     rarity:'epic',     cost:650, bg:'#4a148c',border:'#ea80fc'},
+
+  // === EPIC — Cool Objects & Vibes ===
+  {id:'sword',    emoji:'⚔️',name:'Sword',       rarity:'epic',     cost:600, bg:'#607d8b',border:'#cfd8dc'},
+  {id:'shield',   emoji:'🛡️',name:'Shield',      rarity:'epic',     cost:580, bg:'#1565c0',border:'#82b1ff'},
+  {id:'bow',      emoji:'🏹',name:'Archer',      rarity:'epic',     cost:600, bg:'#4e342e',border:'#ff8a65'},
+  {id:'bomb',     emoji:'💣',name:'Bomb',        rarity:'epic',     cost:550, bg:'#212121',border:'#ff1744'},
+  {id:'gem2',     emoji:'💎',name:'Diamond',     rarity:'epic',     cost:700, bg:'#e1f5fe',border:'#00b0ff'},
+  {id:'trophy',   emoji:'🏆',name:'Champion',    rarity:'epic',     cost:650, bg:'#fff9c4',border:'#ffd600'},
+  {id:'brain',    emoji:'🧠',name:'Brain',       rarity:'epic',     cost:620, bg:'#fce4ec',border:'#e91e63'},
+  {id:'eye',      emoji:'👁️',name:'Eye',         rarity:'epic',     cost:600, bg:'#e3f2fd',border:'#0288d1'},
+  {id:'lightning',emoji:'⚡',name:'Thunder',     rarity:'epic',     cost:650, bg:'#1a237e',border:'#ffeb3b'},
+  {id:'vortex',   emoji:'🌀',name:'Vortex',      rarity:'epic',     cost:680, bg:'#0d47a1',border:'#40c4ff'},
+
+  // === EPIC — Food & Fun ===
+  {id:'burger',   emoji:'🍔',name:'Burger',      rarity:'epic',     cost:500, bg:'#ffe0b2',border:'#e65100'},
+  {id:'pizza',    emoji:'🍕',name:'Pizza',       rarity:'epic',     cost:500, bg:'#fff9c4',border:'#f57f17'},
+  {id:'sushi2',   emoji:'🍣',name:'Sushi',       rarity:'epic',     cost:500, bg:'#fce4ec',border:'#e91e63'},
+  {id:'taco',     emoji:'🌮',name:'Taco',        rarity:'epic',     cost:500, bg:'#fff9c4',border:'#f57f17'},
+  {id:'cookie',   emoji:'🍪',name:'Cookie',      rarity:'epic',     cost:480, bg:'#ffe0b2',border:'#bf360c'},
+  {id:'icecream', emoji:'🍦',name:'Ice Cream',   rarity:'epic',     cost:480, bg:'#fce4ec',border:'#e91e63'},
+  {id:'avocado',  emoji:'🥑',name:'Avocado',     rarity:'epic',     cost:500, bg:'#c8e6c9',border:'#2e7d32'},
+  {id:'hotdog',   emoji:'🌭',name:'Hot Dog',     rarity:'epic',     cost:480, bg:'#ffe0b2',border:'#e65100'},
+
+  // === LEGENDARY — Mythical Creatures ===
+  {id:'gryphon',  emoji:'🦅',name:'Griffin',     rarity:'legendary',cost:2000,bg:'#fff9c4',border:'#f57f17'},
+  {id:'hydra',    emoji:'🐍',name:'Hydra',       rarity:'legendary',cost:2200,bg:'#1b5e20',border:'#00e676'},
+  {id:'basilisk', emoji:'🦎',name:'Basilisk',    rarity:'legendary',cost:2200,bg:'#33691e',border:'#76ff03'},
+  {id:'leviathan',emoji:'🐳',name:'Leviathan',   rarity:'legendary',cost:2500,bg:'#01579b',border:'#00b0ff'},
+  {id:'sphinx',   emoji:'🦁',name:'Sphinx',      rarity:'legendary',cost:2200,bg:'#f57f17',border:'#ffca28'},
+  {id:'chimera',  emoji:'🔥',name:'Chimera',     rarity:'legendary',cost:2500,bg:'#b71c1c',border:'#ff5722'},
+  {id:'wyvern',   emoji:'🐉',name:'Wyvern',      rarity:'legendary',cost:2800,bg:'#311b92',border:'#651fff'},
+  {id:'djinn',    emoji:'🌪️',name:'Djinn',        rarity:'legendary',cost:2500,bg:'#0d47a1',border:'#2979ff'},
+  {id:'titan',    emoji:'⚡',name:'Titan',       rarity:'legendary',cost:3000,bg:'#1a237e',border:'#3d5afe'},
+  {id:'valkyrie', emoji:'🛡️',name:'Valkyrie',    rarity:'legendary',cost:2800,bg:'#4a148c',border:'#aa00ff'},
+
+  // === LEGENDARY — Cosmic & Space ===
+  {id:'alien2',   emoji:'👾',name:'Invader',     rarity:'legendary',cost:2000,bg:'#1b5e20',border:'#00e676'},
+  {id:'nebula',   emoji:'🌌',name:'Nebula',      rarity:'legendary',cost:2500,bg:'#0d0d2b',border:'#7c4dff'},
+  {id:'blackhole',emoji:'🕳️',name:'Black Hole',  rarity:'legendary',cost:3000,bg:'#000000',border:'#7c4dff'},
+  {id:'comet',    emoji:'☄️',name:'Comet',       rarity:'legendary',cost:2200,bg:'#0d47a1',border:'#40c4ff'},
+  {id:'supernova',emoji:'💥',name:'Supernova',   rarity:'legendary',cost:2800,bg:'#b71c1c',border:'#ff6d00'},
+  {id:'pulsar',   emoji:'⭐',name:'Pulsar',      rarity:'legendary',cost:2500,bg:'#1a237e',border:'#ffeb3b'},
+  {id:'quasar',   emoji:'🌠',name:'Quasar',      rarity:'legendary',cost:2800,bg:'#0d0d2b',border:'#ea80fc'},
+
+  // === LEGENDARY — Brainrot & Internet ===
+  {id:'npc',      emoji:'🗿',name:'NPC',         rarity:'legendary',cost:2000,bg:'#546e7a',border:'#90a4ae'},
+  {id:'gigachad', emoji:'😤',name:'Gigachad',    rarity:'legendary',cost:2500,bg:'#212121',border:'#bdbdbd'},
+  {id:'sigma',    emoji:'😎',name:'Sigma',       rarity:'legendary',cost:2200,bg:'#1a1a2e',border:'#4361ee'},
+  {id:'ratio',    emoji:'📊',name:'Ratio',       rarity:'legendary',cost:2000,bg:'#0d47a1',border:'#2979ff'},
+  {id:'based',    emoji:'😏',name:'Based',       rarity:'legendary',cost:2200,bg:'#311b92',border:'#651fff'},
+  {id:'vibe',     emoji:'✨',name:'Vibe',        rarity:'legendary',cost:2000,bg:'#880e4f',border:'#f50057'},
+  {id:'rizz',     emoji:'🫦',name:'Rizz',        rarity:'legendary',cost:2500,bg:'#880e4f',border:'#ff4081'},
+  {id:'slay',     emoji:'💅',name:'Slay',        rarity:'legendary',cost:2200,bg:'#880e4f',border:'#ea80fc'},
+  {id:'mewing',   emoji:'😶',name:'Mewing',      rarity:'legendary',cost:2000,bg:'#1a1a2e',border:'#4361ee'},
+  {id:'skibidi',  emoji:'🚽',name:'Skibidi',     rarity:'legendary',cost:2500,bg:'#0d47a1',border:'#40c4ff'},
+
+  // === MYTHIC — Gods & Legends ===
+  {id:'odin',     emoji:'🔱',name:'Odin',        rarity:'mythic',   cost:8000, bg:'#1a237e',border:'#7c4dff'},
+  {id:'ra',       emoji:'☀️',name:'Ra',           rarity:'mythic',   cost:8000, bg:'#f57f17',border:'#ffca28'},
+  {id:'poseidon', emoji:'🌊',name:'Poseidon',    rarity:'mythic',   cost:9000, bg:'#01579b',border:'#00b0ff'},
+  {id:'hades',    emoji:'💀',name:'Hades',       rarity:'mythic',   cost:9000, bg:'#212121',border:'#757575'},
+  {id:'thor',     emoji:'🔨',name:'Thor',        rarity:'mythic',   cost:9000, bg:'#0d47a1',border:'#448aff'},
+  {id:'loki',     emoji:'🎭',name:'Loki',        rarity:'mythic',   cost:8500, bg:'#1b5e20',border:'#76ff03'},
+  {id:'anubis',   emoji:'🐺',name:'Anubis',      rarity:'mythic',   cost:9000, bg:'#212121',border:'#ffd600'},
+  {id:'artemis',  emoji:'🌙',name:'Artemis',     rarity:'mythic',   cost:8500, bg:'#0d0d2b',border:'#e0e0e0'},
+  {id:'ares',     emoji:'⚔️',name:'Ares',        rarity:'mythic',   cost:10000,bg:'#b71c1c',border:'#ff1744'},
+  {id:'athena',   emoji:'🦉',name:'Athena',      rarity:'mythic',   cost:9500, bg:'#1565c0',border:'#82b1ff'},
+  {id:'hermes',   emoji:'🪄',name:'Hermes',      rarity:'mythic',   cost:8500, bg:'#4a148c',border:'#ea80fc'},
+  {id:'isis',     emoji:'🦅',name:'Isis',        rarity:'mythic',   cost:9000, bg:'#f57f17',border:'#ffca28'},
+  {id:'shiva',    emoji:'🔱',name:'Shiva',       rarity:'mythic',   cost:11000,bg:'#4a148c',border:'#7c4dff'},
+  {id:'buddha',   emoji:'☯️',name:'Buddha',      rarity:'mythic',   cost:10000,bg:'#f57f17',border:'#ffca28'},
+
+  // === MYTHIC — Ultimate Bosses ===
+  {id:'void',     emoji:'🌑',name:'The Void',    rarity:'mythic',   cost:15000,bg:'#000000',border:'#311b92'},
+  {id:'omega',    emoji:'Ω', name:'Omega',       rarity:'mythic',   cost:20000,bg:'#0d0d0d',border:'#ea80fc'},
+  {id:'cosmos',   emoji:'🌌',name:'Cosmos',      rarity:'mythic',   cost:18000,bg:'#0d0d2b',border:'#40c4ff'},
+  {id:'time',     emoji:'⏳',name:'Time Lord',   rarity:'mythic',   cost:15000,bg:'#1a237e',border:'#7c4dff'},
+  {id:'chaos',    emoji:'🌀',name:'Chaos',       rarity:'mythic',   cost:18000,bg:'#000000',border:'#ff1744'},
+  {id:'eternal',  emoji:'♾️',name:'Eternal',     rarity:'mythic',   cost:20000,bg:'#0d0d0d',border:'#ffea00'},
 ];
 
 // =====================================================================
@@ -1001,6 +1371,11 @@ function navTo(p){
   if(p==='admin'&&CU.isAdmin)renderAdmin();
   if(p==='play')showPlaySel();
   if(p==='daily')renderDaily();
+  if(p==='missions')renderMissions();
+  if(p==='ranked')renderRanked();
+  if(p==='crates')renderCrates();
+  if(p==='spin')renderSpin();
+  if(p==='stats')renderStats();
 }
 
 // =====================================================================
@@ -1122,7 +1497,7 @@ function showPlaySel(){
   if(TI)clearInterval(TI);
 }
 
-async function startQuiz(sub,isDaily=false){
+async function startQuiz(sub,isDaily=false,isRanked=false){
   if(!sub||!sub.trim()){toast('Enter a topic!','error');return;}
   QSub=sub.trim();QIsDaily=isDaily;
   // Copy user's power-ups for this quiz session
@@ -1202,7 +1577,7 @@ async function fetchQs(sub){
     if(r.ok){
       const d=await r.json();
       if(d.content?.[0]?.text){
-        let txt=d.content[0].text.trim().replace(/^```json\s*/,'').replace(/^```\s*/,'').replace(/\s*```$/,'').trim();
+        let txt=d.content[0].text.trim();txt=txt.replace(/^`{3}json\s*/,'').replace(/^`{3}\s*/,'').replace(/\s*`{3}$/,'').trim();
         let parsed;
         try{parsed=JSON.parse(txt);}catch(e){parsed=null;}
         if(Array.isArray(parsed)&&parsed.length>=5){
@@ -1220,122 +1595,1002 @@ async function fetchQs(sub){
   return getFallbackQs(sub);
 }
 
+
+// =====================================================================
+// MASSIVE QUESTION BANK (400+ questions across 16 categories)
+// =====================================================================
+const QB={
+  movies:[
+    {q:'Who directed Titanic (1997)?',o:['Steven Spielberg','James Cameron','Christopher Nolan','Ridley Scott'],c:1,e:'James Cameron directed Titanic.'},
+    {q:'Which film features "You talking to me?"',o:['The Godfather','Scarface','Taxi Driver','Goodfellas'],c:2,e:'Robert De Niro in Taxi Driver (1976).'},
+    {q:'Which actor played Iron Man in the MCU?',o:['Chris Evans','Mark Ruffalo','Robert Downey Jr.','Chris Hemsworth'],c:2,e:'Robert Downey Jr. played Tony Stark.'},
+    {q:'What was the first Pixar feature film?',o:["A Bug's Life",'Toy Story','Finding Nemo','Monsters Inc'],c:1,e:'Toy Story (1995) was Pixar\'s first.'},
+    {q:'Who directed Inception (2010)?',o:['Ridley Scott','Christopher Nolan','Denis Villeneuve','David Fincher'],c:1,e:'Christopher Nolan directed Inception.'},
+    {q:'What colour pill does Neo take in The Matrix?',o:['Blue','Green','Red','Yellow'],c:2,e:'Neo takes the red pill.'},
+    {q:'Which film has the line "I\'ll be back"?',o:['RoboCop','The Terminator','Predator','Total Recall'],c:1,e:'Arnold Schwarzenegger in The Terminator.'},
+    {q:'What studio produced The Lion King (1994)?',o:['Pixar','DreamWorks','Disney','Universal'],c:2,e:'Walt Disney Animation produced The Lion King.'},
+    {q:'Which movie won the first ever Best Picture Oscar?',o:['Wings','Sunrise','The Jazz Singer','Chang'],c:0,e:'Wings (1927) won the first Best Picture.'},
+    {q:'What is the highest grossing film ever?',o:['Titanic','Avatar','Avengers: Endgame','Avatar 2'],c:2,e:'Avengers: Endgame grossed $2.79 billion.'},
+    {q:'In which movie does a fish try to find his son?',o:['Shark Tale','Finding Nemo','The Little Mermaid','Splash'],c:1,e:'Finding Nemo (2003).'},
+    {q:'Who played Jack in Titanic (1997)?',o:['Brad Pitt','Johnny Depp','Leonardo DiCaprio','Matt Damon'],c:2,e:'Leonardo DiCaprio played Jack Dawson.'},
+    {q:'Which Harry Potter film came first?',o:["Chamber of Secrets","Philosopher's Stone","Prisoner of Azkaban","Goblet of Fire"],c:1,e:"Harry Potter and the Philosopher's Stone (2001)."},
+    {q:'What is the name of the toy cowboy in Toy Story?',o:['Buzz','Woody','Rex','Hamm'],c:1,e:"Woody is the toy cowboy in Toy Story."},
+    {q:'Which 2019 film became the first to gross $3 billion?',o:['Spider-Man: Far From Home','Avengers: Endgame','The Lion King','Frozen 2'],c:1,e:'Avengers: Endgame crossed $3 billion worldwide.'},
+    {q:'Who voices Shrek in the animated film?',o:['Jim Carrey','Mike Myers','Eddie Murphy','Will Smith'],c:1,e:'Mike Myers voices Shrek.'},
+    {q:'What year was the original Star Wars released?',o:['1975','1977','1979','1981'],c:1,e:'Star Wars: A New Hope was released in 1977.'},
+    {q:'Which Bond actor appeared in the most films?',o:['Sean Connery','Roger Moore','Pierce Brosnan','Daniel Craig'],c:1,e:'Roger Moore appeared in 7 Bond films.'},
+    {q:'What is the name of the villain in The Lion King?',o:['Scar','Simba','Mufasa','Timon'],c:0,e:"Scar is Simba's villainous uncle."},
+    {q:'Which film features the song "Let It Go"?',o:['Tangled','Brave','Frozen','Moana'],c:2,e:'Let It Go is from Frozen (2013).'},
+  ],
+  games:[
+    {q:'What is the best-selling video game of all time?',o:['Minecraft','Tetris','GTA V','Wii Sports'],c:0,e:'Minecraft has sold over 238 million copies.'},
+    {q:'What is the name of the princess in Super Mario Bros?',o:['Zelda','Peach','Daisy','Rosalina'],c:1,e:'Princess Peach is the princess Mario rescues.'},
+    {q:'Which game features Master Chief?',o:['Gears of War','Halo','Call of Duty','Destiny'],c:1,e:'Master Chief is the protagonist of Halo.'},
+    {q:'What year was Fortnite Battle Royale released?',o:['2015','2016','2017','2018'],c:2,e:'Fortnite Battle Royale launched in September 2017.'},
+    {q:'What are the ghosts in Pac-Man called?',o:['Spooky Pinky Creepy Clyde','Blinky Pinky Inky Clyde','Red Pink Blue Orange','Chase Ambush Scatter Run'],c:1,e:'The ghosts are Blinky, Pinky, Inky, and Clyde.'},
+    {q:'In Among Us what are the two teams?',o:['Aliens and Humans','Crewmates and Impostors','Players and Killers','Good and Evil'],c:1,e:'Players are Crewmates or Impostors.'},
+    {q:'What company makes the PlayStation?',o:['Microsoft','Nintendo','Sony','Sega'],c:2,e:'Sony makes PlayStation consoles.'},
+    {q:'In Minecraft what is the strongest material?',o:['Gold','Iron','Diamond','Netherite'],c:3,e:'Netherite is the strongest material in Minecraft.'},
+    {q:"What is the main currency in The Legend of Zelda?",o:['Gold','Coins','Rupees','Gems'],c:2,e:'Rupees are the currency in Zelda games.'},
+    {q:'What year was the original Super Mario Bros released?',o:['1983','1984','1985','1986'],c:2,e:'Super Mario Bros was released in 1985.'},
+    {q:'Which game franchise features characters named Cloud and Tifa?',o:['Kingdom Hearts','Final Fantasy','Dragon Quest','Tales of Series'],c:1,e:'Cloud and Tifa are from Final Fantasy VII.'},
+    {q:'What is the best-selling Nintendo Switch game?',o:['Super Smash Bros','Mario Kart 8 Deluxe','Animal Crossing','Zelda BOTW'],c:1,e:'Mario Kart 8 Deluxe is the best-selling Switch game.'},
+    {q:'In what game do you build and defend against zombies at night?',o:['Terraria','Minecraft','Valheim','Rust'],c:1,e:'In Minecraft, zombies and other mobs spawn at night.'},
+    {q:'What colour is Sonic the Hedgehog?',o:['Red','Green','Blue','Yellow'],c:2,e:'Sonic the Hedgehog is blue.'},
+    {q:'Which company made the game Fortnite?',o:['Activision','Epic Games','EA','Ubisoft'],c:1,e:'Fortnite is made by Epic Games.'},
+    {q:'What is the name of Link\'s horse in Zelda?',o:['Roach','Epona','Spirit','Shadowmere'],c:1,e:"Link's horse is named Epona in most Zelda games."},
+    {q:'Which game popularised the battle royale genre?',o:['Fortnite','PUBG','Apex Legends','Warzone'],c:1,e:'PUBG (2017) popularised the battle royale genre.'},
+    {q:'In what game do you play as a plumber fighting Bowser?',o:['Donkey Kong','Super Mario Bros','Wario Land','Kirby'],c:1,e:'Mario is a plumber who fights Bowser.'},
+    {q:'What does HP stand for in RPG games?',o:['Hit Points','Hero Power','Health Percentage','Heroic Play'],c:0,e:'HP stands for Hit Points.'},
+    {q:'Which game features the Creeper enemy?',o:['Terraria','Roblox','Minecraft','Fortnite'],c:2,e:'Creepers are iconic enemies in Minecraft.'},
+  ],
+  sports:[
+    {q:'How many players are on a standard soccer team?',o:['9','10','11','12'],c:2,e:'A football team has 11 players.'},
+    {q:'Which country has won the most FIFA World Cups?',o:['Germany','Argentina','Brazil','Italy'],c:2,e:'Brazil has won the World Cup 5 times.'},
+    {q:'In tennis what is the term for zero points?',o:['Zero','Nil','Love','Nought'],c:2,e:'Zero points in tennis is called love.'},
+    {q:'How many rings are on the Olympic flag?',o:['4','5','6','7'],c:1,e:'The Olympic flag has 5 interlocking rings.'},
+    {q:'In basketball how many points is a shot beyond the arc?',o:['1','2','3','4'],c:2,e:'A shot beyond the arc is worth 3 points.'},
+    {q:'Which sport uses a shuttlecock?',o:['Squash','Badminton','Tennis','Racquetball'],c:1,e:'Badminton uses a shuttlecock.'},
+    {q:'How long is a marathon in kilometres?',o:['40km','41km','42.195km','45km'],c:2,e:'A marathon is 42.195 kilometres.'},
+    {q:'In cricket how many balls are in an over?',o:['4','5','6','8'],c:2,e:'An over consists of 6 balls.'},
+    {q:'How many holes are on a standard golf course?',o:['9','12','18','21'],c:2,e:'A standard golf course has 18 holes.'},
+    {q:'What sport is played at Wimbledon?',o:['Squash','Badminton','Tennis','Racquetball'],c:2,e:'Wimbledon hosts the most famous tennis Grand Slam.'},
+    {q:'How many players are on each team in rugby union?',o:['11','13','15','17'],c:2,e:'Rugby union teams have 15 players.'},
+    {q:'In which sport would you perform a slam dunk?',o:['Volleyball','Basketball','Handball','Water polo'],c:1,e:'A slam dunk is a shot in basketball.'},
+    {q:'What is the maximum score in a single bowling game?',o:['200','250','300','350'],c:2,e:'A perfect game in bowling scores 300.'},
+    {q:'Which country invented the sport of cricket?',o:['Australia','South Africa','India','England'],c:3,e:'Cricket originated in England in the 16th century.'},
+    {q:'How many events are in a decathlon?',o:['8','9','10','12'],c:2,e:'A decathlon consists of 10 events.'},
+    {q:'In swimming what is the shortest Olympic race?',o:['50m Freestyle','100m Backstroke','200m Breaststroke','400m Medley'],c:0,e:'The 50m Freestyle is the shortest Olympic swim race.'},
+    {q:'What sport does Serena Williams play?',o:['Badminton','Squash','Tennis','Table Tennis'],c:2,e:'Serena Williams is a tennis legend.'},
+    {q:'How many points is a try worth in rugby union?',o:['3','4','5','6'],c:2,e:'A try is worth 5 points in rugby union.'},
+    {q:'Which country hosted the 2024 Summer Olympics?',o:['Japan','UK','France','Australia'],c:2,e:'The 2024 Summer Olympics were held in Paris France.'},
+    {q:'In Formula 1 how many points does the race winner receive?',o:['10','15','25','30'],c:2,e:'The F1 race winner receives 25 points.'},
+  ],
+  animals:[
+    {q:'What is the largest animal on Earth?',o:['African Elephant','Blue Whale','Colossal Squid','Giraffe'],c:1,e:'The blue whale is the largest animal on Earth.'},
+    {q:'How many hearts does an octopus have?',o:['1','2','3','4'],c:2,e:'An octopus has 3 hearts.'},
+    {q:'What is a group of lions called?',o:['Pack','Herd','Pride','Flock'],c:2,e:'A group of lions is called a pride.'},
+    {q:'How many legs does a spider have?',o:['6','8','10','12'],c:1,e:'Spiders have 8 legs.'},
+    {q:'What is the fastest land animal?',o:['Lion','Cheetah','Greyhound','Pronghorn'],c:1,e:'The cheetah can reach speeds up to 120 km/h.'},
+    {q:'What is a baby kangaroo called?',o:['Cub','Kitten','Joey','Pup'],c:2,e:'A baby kangaroo is called a joey.'},
+    {q:'Which is the only mammal capable of true flight?',o:['Flying Squirrel','Sugar Glider','Bat','Colugo'],c:2,e:'Bats are the only flying mammals.'},
+    {q:'What animal has the longest neck?',o:['Camel','Giraffe','Ostrich','Llama'],c:1,e:'Giraffes have the longest necks of any living animal.'},
+    {q:'How many legs does an insect have?',o:['4','6','8','10'],c:1,e:'All insects have 6 legs.'},
+    {q:'What is the largest land animal?',o:['Hippo','White Rhino','African Elephant','Giraffe'],c:2,e:'The African elephant is the largest land animal.'},
+    {q:'What is a group of wolves called?',o:['Pack','Herd','Pride','Colony'],c:0,e:'A group of wolves is called a pack.'},
+    {q:'How long can a camel go without water in the desert?',o:['3 days','1 week','2 weeks','1 month'],c:1,e:'Camels can survive about a week without water.'},
+    {q:'What is the smallest bird in the world?',o:['Sparrow','Hummingbird','Finch','Wren'],c:1,e:'The bee hummingbird is the smallest bird in the world.'},
+    {q:'What is the only venomous mammal?',o:['Bat','Platypus','Hedgehog','Mole'],c:1,e:'The male platypus has venomous ankle spurs.'},
+    {q:'How many bones does a shark have?',o:['100','300','0','500'],c:2,e:'Sharks have no bones — their skeleton is made of cartilage.'},
+    {q:'What do pandas mostly eat?',o:['Fruits','Bamboo','Fish','Insects'],c:1,e:'Giant pandas eat mostly bamboo.'},
+    {q:'Which animal has the longest lifespan?',o:['Tortoise','Whale','Elephant','Parrot'],c:0,e:'Some tortoises live over 200 years.'},
+    {q:'What is a group of fish called?',o:['Pod','Flock','School','Pack'],c:2,e:'A group of fish is called a school.'},
+    {q:'How many stomachs does a cow have?',o:['1','2','3','4'],c:3,e:'Cows have 4 stomach chambers.'},
+    {q:'What is the loudest animal on Earth?',o:['Blue Whale','Sperm Whale','Pistol Shrimp','Howler Monkey'],c:0,e:'The blue whale produces the loudest sound of any animal.'},
+  ],
+  music:[
+    {q:'How many strings does a standard guitar have?',o:['4','5','6','7'],c:2,e:'A standard guitar has 6 strings.'},
+    {q:'Which band performed Bohemian Rhapsody?',o:['The Beatles','Led Zeppelin','Queen','The Rolling Stones'],c:2,e:'Bohemian Rhapsody was by Queen in 1975.'},
+    {q:'What is the best-selling album of all time?',o:['Thriller','Back in Black','The Dark Side of the Moon','Hotel California'],c:0,e:"Michael Jackson's Thriller sold over 66 million copies."},
+    {q:'How many keys does a standard piano have?',o:['76','82','88','92'],c:2,e:'A standard piano has 88 keys.'},
+    {q:'Which country does ABBA come from?',o:['Norway','Denmark','Finland','Sweden'],c:3,e:'ABBA is a Swedish pop group.'},
+    {q:'What does BPM stand for in music?',o:['Bass Per Measure','Beats Per Minute','Bars Per Movement','Beat Pattern Method'],c:1,e:'BPM stands for Beats Per Minute.'},
+    {q:'Who is the King of Rock and Roll?',o:['Chuck Berry','Little Richard','Elvis Presley','Jerry Lee Lewis'],c:2,e:'Elvis Presley is known as the King of Rock and Roll.'},
+    {q:'What is the lowest male singing voice?',o:['Baritone','Bass','Tenor','Bass-baritone'],c:1,e:'Bass is the lowest male singing voice.'},
+    {q:'What year did The Beatles break up?',o:['1968','1969','1970','1971'],c:2,e:'The Beatles officially broke up in 1970.'},
+    {q:'Which singer is known as the Queen of Pop?',o:['Whitney Houston','Mariah Carey','Madonna','Beyonce'],c:2,e:'Madonna is widely known as the Queen of Pop.'},
+    {q:'What instrument does a violinist play?',o:['Viola','Cello','Violin','Double Bass'],c:2,e:'A violinist plays the violin.'},
+    {q:'Which band released "Stairway to Heaven"?',o:['Black Sabbath','Led Zeppelin','Deep Purple','Pink Floyd'],c:1,e:'Stairway to Heaven is by Led Zeppelin (1971).'},
+    {q:'What music genre did Bob Marley popularise?',o:['Ska','Calypso','Reggae','Dancehall'],c:2,e:'Bob Marley is the most famous reggae artist.'},
+    {q:'How many members are in a quartet?',o:['3','4','5','6'],c:1,e:'A quartet has 4 members.'},
+    {q:'Which music streaming service has the most users?',o:['Apple Music','Amazon Music','Tidal','Spotify'],c:3,e:'Spotify has over 600 million monthly active users.'},
+    {q:'What note is represented by a treble clef?',o:['A','B','C','G'],c:3,e:'The treble clef curls around the G line.'},
+    {q:'Which pop star is known as "Bad Guy"?',o:['Doja Cat','Billie Eilish','Dua Lipa','Olivia Rodrigo'],c:1,e:'Bad Guy is by Billie Eilish.'},
+    {q:'In what decade was hip-hop created?',o:['1960s','1970s','1980s','1990s'],c:1,e:'Hip-hop originated in the Bronx New York in the 1970s.'},
+    {q:'What is the name of Taylor Swift\'s debut album?',o:['Fearless','Speak Now','Taylor Swift','Red'],c:2,e:"Taylor Swift's debut self-titled album was released in 2006."},
+    {q:'Which instrument does a drummer play?',o:['Guitar','Piano','Drums','Violin'],c:2,e:'A drummer plays the drum kit.'},
+  ],
+  food:[
+    {q:'What is the main ingredient in guacamole?',o:['Tomato','Avocado','Lime','Onion'],c:1,e:'Avocado is the main ingredient in guacamole.'},
+    {q:'Which country is sushi originally from?',o:['China','Korea','Japan','Thailand'],c:2,e:'Sushi originated in Japan.'},
+    {q:'What type of pastry is a croissant made from?',o:['Shortcrust','Choux','Puff','Filo'],c:2,e:'Croissants are made from puff/laminated pastry.'},
+    {q:'Which nut is used to make marzipan?',o:['Walnut','Cashew','Almond','Hazelnut'],c:2,e:'Marzipan is made from ground almonds.'},
+    {q:'What is the most consumed beverage after water?',o:['Coffee','Beer','Tea','Orange Juice'],c:2,e:'Tea is the second most consumed beverage.'},
+    {q:'What fruit is wine made from?',o:['Apple','Grape','Plum','Berry'],c:1,e:'Wine is made from fermented grapes.'},
+    {q:'What country invented pizza?',o:['USA','France','Italy','Greece'],c:2,e:'Pizza was invented in Naples Italy.'},
+    {q:'What gives bread its fluffy texture?',o:['Salt','Sugar','Yeast','Flour'],c:2,e:'Yeast produces CO2 that makes bread rise.'},
+    {q:'What is tofu made from?',o:['Almonds','Coconut','Soy beans','Chickpeas'],c:2,e:'Tofu is made from curdled soy milk.'},
+    {q:'What is the spiciest chilli in the world?',o:['Habanero','Carolina Reaper','Ghost Pepper','Scorpion'],c:1,e:'The Carolina Reaper is the hottest chilli.'},
+    {q:'What is the main ingredient in hummus?',o:['Lentils','Black beans','Chickpeas','White beans'],c:2,e:'Hummus is made primarily from chickpeas.'},
+    {q:'Which country produces the most coffee?',o:['Colombia','Ethiopia','Vietnam','Brazil'],c:3,e:'Brazil is the world\'s largest coffee producer.'},
+    {q:'What is the name of Italian flatbread?',o:['Naan','Ciabatta','Focaccia','Pita'],c:2,e:'Focaccia is a flat Italian bread.'},
+    {q:'Which spice gives turmeric its yellow colour?',o:['Saffron','Curcumin','Annatto','Paprika'],c:1,e:'Curcumin is the compound that makes turmeric yellow.'},
+    {q:'What cuisine is paella from?',o:['Italian','Portuguese','Greek','Spanish'],c:3,e:'Paella is a traditional Spanish rice dish.'},
+    {q:'What is the Japanese word for raw fish on rice?',o:['Ramen','Sashimi','Sushi','Tempura'],c:2,e:'Sushi refers to vinegared rice with various toppings including raw fish.'},
+    {q:'Which country is famous for inventing chocolate?',o:['Switzerland','Belgium','Mexico','France'],c:2,e:'Chocolate was first created by ancient Mesoamerican civilisations in Mexico.'},
+    {q:'What type of bean is used to make chocolate?',o:['Coffee bean','Vanilla bean','Cacao bean','Soy bean'],c:2,e:'Chocolate is made from cacao beans.'},
+    {q:'What is the national dish of England?',o:['Fish and Chips','Roast Beef','Chicken Tikka Masala','Bangers and Mash'],c:2,e:'Chicken Tikka Masala is often cited as the national dish.'},
+    {q:'What fruit is used to make Worcestershire sauce?',o:['Tamarind','Mango','Lime','Lemon'],c:0,e:'Worcestershire sauce contains tamarind.'},
+  ],
+  science:[
+    {q:'What is the chemical symbol for gold?',o:['Go','Gd','Au','Ag'],c:2,e:"Gold's symbol Au comes from the Latin aurum."},
+    {q:'How many planets are in our solar system?',o:['7','8','9','10'],c:1,e:'There are 8 planets since Pluto was reclassified.'},
+    {q:'What is the most abundant gas in Earth\'s atmosphere?',o:['Oxygen','Carbon Dioxide','Argon','Nitrogen'],c:3,e:'Nitrogen makes up about 78% of Earth\'s atmosphere.'},
+    {q:'What is the powerhouse of the cell?',o:['Nucleus','Ribosome','Mitochondria','Golgi Apparatus'],c:2,e:'The mitochondria produce energy for the cell.'},
+    {q:'What planet is known as the Red Planet?',o:['Jupiter','Venus','Mars','Saturn'],c:2,e:'Mars appears red due to iron oxide.'},
+    {q:'What is the hardest natural substance?',o:['Quartz','Titanium','Diamond','Graphene'],c:2,e:'Diamond is the hardest naturally occurring substance.'},
+    {q:'How many bones are in the adult human body?',o:['186','206','226','246'],c:1,e:'The adult human body has 206 bones.'},
+    {q:'What is the atomic number of carbon?',o:['4','6','8','12'],c:1,e:'Carbon has 6 protons.'},
+    {q:'What force keeps planets orbiting the sun?',o:['Magnetism','Electrostatic Force','Gravity','Nuclear Force'],c:2,e:'Gravity keeps planets in orbit.'},
+    {q:'What is H2O commonly known as?',o:['Oxygen','Hydrogen','Water','Salt'],c:2,e:'H2O is the chemical formula for water.'},
+    {q:'How far is the Moon from Earth (approx)?',o:['100,000 km','200,000 km','384,000 km','500,000 km'],c:2,e:'The Moon is about 384,000 km from Earth.'},
+    {q:'What is the speed of light?',o:['200,000 km/s','299,792 km/s','350,000 km/s','100,000 km/s'],c:1,e:'Light travels at approximately 299,792 km/s.'},
+    {q:'What is the chemical symbol for water?',o:['WA','H2O','HO2','W2H'],c:1,e:'Water is H2O — two hydrogen atoms and one oxygen.'},
+    {q:'What planet is the largest in our solar system?',o:['Saturn','Uranus','Neptune','Jupiter'],c:3,e:'Jupiter is the largest planet in our solar system.'},
+    {q:'What is the name of the force between two magnets?',o:['Gravity','Magnetism','Friction','Tension'],c:1,e:'The force between magnets is called magnetism.'},
+    {q:'What does DNA stand for?',o:['Deoxyribonucleic Acid','Dinucleic Acid','Double Nucleotide Array','Dynamic Nucleus Agent'],c:0,e:'DNA stands for Deoxyribonucleic Acid.'},
+    {q:'How many chromosomes does a human cell normally have?',o:['23','44','46','48'],c:2,e:'Human cells normally have 46 chromosomes (23 pairs).'},
+    {q:'What type of energy does a solar panel produce?',o:['Chemical','Electrical','Nuclear','Mechanical'],c:1,e:'Solar panels convert sunlight into electrical energy.'},
+    {q:'Which planet has the most moons?',o:['Jupiter','Saturn','Uranus','Neptune'],c:1,e:'Saturn has 146 confirmed moons.'},
+    {q:'What is the chemical symbol for iron?',o:['I','Ir','Fe','In'],c:2,e:'Iron\'s symbol Fe comes from the Latin ferrum.'},
+  ],
+  internet:[
+    {q:'What does HTTP stand for?',o:['HyperText Transfer Protocol','High Tech Transfer Process','HyperText Transmission Program','Home Transfer Text Protocol'],c:0,e:'HTTP stands for HyperText Transfer Protocol.'},
+    {q:'What year was YouTube founded?',o:['2003','2004','2005','2006'],c:2,e:'YouTube was founded in February 2005.'},
+    {q:'What does GIF stand for?',o:['Graphics Interchange Format','Global Image File','General Image Format','Graphics Information File'],c:0,e:'GIF stands for Graphics Interchange Format.'},
+    {q:'Which company owns Instagram?',o:['Google','Twitter/X','Meta','Snapchat'],c:2,e:'Meta acquired Instagram in 2012.'},
+    {q:'What does URL stand for?',o:['Uniform Resource Locator','Universal Reference Link','Unique Resource Location','Unified Resource Listing'],c:0,e:'URL stands for Uniform Resource Locator.'},
+    {q:'Which company makes Chrome browser?',o:['Microsoft','Apple','Mozilla','Google'],c:3,e:'Google Chrome is made by Google.'},
+    {q:'What is the most visited website in the world?',o:['YouTube','Facebook','Google','Amazon'],c:2,e:'Google.com is the most visited website globally.'},
+    {q:'What year was Twitter (now X) founded?',o:['2004','2005','2006','2007'],c:2,e:'Twitter was founded in March 2006.'},
+    {q:'What does Wi-Fi actually stand for?',o:['Wireless Fidelity','Wide Frequency','Wireless Fiber','Nothing - it is a brand name'],c:3,e:"Wi-Fi doesn't stand for anything — it's just a brand name."},
+    {q:'Which company owns WhatsApp?',o:['Apple','Google','Meta','Microsoft'],c:2,e:'Meta (Facebook) acquired WhatsApp in 2014.'},
+    {q:'What does CPU stand for?',o:['Central Processing Unit','Computer Power Unit','Core Processing Utility','Central Power Uplink'],c:0,e:'CPU stands for Central Processing Unit.'},
+    {q:'What was the first social media site?',o:['MySpace','Friendster','Facebook','Bebo'],c:1,e:'Friendster launched in 2002.'},
+    {q:'What does RAM stand for?',o:['Random Access Memory','Read All Memory','Rapid Access Module','Run After Memory'],c:0,e:'RAM stands for Random Access Memory.'},
+    {q:'Which company created the iPhone?',o:['Samsung','Google','Sony','Apple'],c:3,e:'Apple created the iPhone, first released in 2007.'},
+    {q:'What does VPN stand for?',o:['Virtual Private Network','Very Protected Network','Virtual Personal Network','Virus Protection Network'],c:0,e:'VPN stands for Virtual Private Network.'},
+    {q:'In what year was Facebook launched?',o:['2002','2003','2004','2005'],c:2,e:'Facebook was launched by Mark Zuckerberg in 2004.'},
+    {q:'What is the name of Google\'s AI assistant?',o:['Siri','Cortana','Bard/Gemini','Alexa'],c:2,e:"Google's AI assistant is called Bard (now Gemini)."},
+    {q:'What does the @ symbol mean in an email address?',o:['And','At','Access','About'],c:1,e:'The @ symbol means "at" in email addresses.'},
+    {q:'Which company makes the TikTok app?',o:['WeChat','Alibaba','ByteDance','Tencent'],c:2,e:'TikTok is made by the Chinese company ByteDance.'},
+    {q:'What does "www" stand for?',o:['World Wide Web','Wireless Wide Web','World Web Works','Wide World Websites'],c:0,e:'www stands for World Wide Web.'},
+  ],
+  history:[
+    {q:'In what year did World War 2 end?',o:['1943','1944','1945','1946'],c:2,e:'World War 2 ended in 1945.'},
+    {q:'Who was the first President of the United States?',o:['John Adams','Benjamin Franklin','George Washington','Thomas Jefferson'],c:2,e:'George Washington was the first US President.'},
+    {q:'In what year did man first land on the Moon?',o:['1965','1967','1969','1971'],c:2,e:'Neil Armstrong landed on the Moon in 1969.'},
+    {q:'Which empire was the largest in history?',o:['Roman Empire','Mongol Empire','British Empire','Ottoman Empire'],c:2,e:'The British Empire was the largest empire in history.'},
+    {q:'Who invented the telephone?',o:['Thomas Edison','Nikola Tesla','Alexander Graham Bell','Guglielmo Marconi'],c:2,e:'Alexander Graham Bell invented the telephone in 1876.'},
+    {q:'In which year did the Berlin Wall fall?',o:['1987','1988','1989','1990'],c:2,e:'The Berlin Wall fell on November 9 1989.'},
+    {q:'Who was the first woman to win a Nobel Prize?',o:['Florence Nightingale','Amelia Earhart','Marie Curie','Harriet Tubman'],c:2,e:'Marie Curie won the Nobel Prize in Physics in 1903.'},
+    {q:'Which country was Nelson Mandela president of?',o:['Zimbabwe','Kenya','Nigeria','South Africa'],c:3,e:'Nelson Mandela was the first black President of South Africa.'},
+    {q:'In what year did the Titanic sink?',o:['1910','1911','1912','1913'],c:2,e:'The Titanic sank on April 15 1912.'},
+    {q:'Who wrote the Declaration of Independence?',o:['George Washington','Benjamin Franklin','Thomas Jefferson','John Adams'],c:2,e:'Thomas Jefferson was the primary author.'},
+    {q:'Which country built the Great Wall?',o:['Japan','Mongolia','China','Korea'],c:2,e:'The Great Wall of China was built by China.'},
+    {q:'In what year did the French Revolution begin?',o:['1776','1789','1800','1815'],c:1,e:'The French Revolution began in 1789.'},
+    {q:'Who was the first person to orbit Earth?',o:['Neil Armstrong','Buzz Aldrin','Yuri Gagarin','Alan Shepard'],c:2,e:'Yuri Gagarin orbited Earth in 1961.'},
+    {q:'Which ancient wonder was located in Alexandria?',o:['Hanging Gardens','Colossus of Rhodes','Library','Lighthouse'],c:3,e:'The Lighthouse of Alexandria was one of the Seven Wonders.'},
+    {q:'Who was the Egyptian queen famous for her beauty?',o:['Nefertiti','Cleopatra','Hatshepsut','Merneith'],c:1,e:'Cleopatra VII is the most famous Egyptian queen.'},
+    {q:'In which country did the industrial revolution begin?',o:['France','Germany','USA','England'],c:3,e:'The Industrial Revolution began in England in the 18th century.'},
+    {q:'Which US President was assassinated in 1963?',o:['Lincoln','Roosevelt','Kennedy','Nixon'],c:2,e:'John F. Kennedy was assassinated on November 22 1963.'},
+    {q:'What was the name of the first artificial satellite?',o:['Explorer 1','Luna 1','Sputnik 1','Vostok 1'],c:2,e:'Sputnik 1 was launched by the Soviet Union in 1957.'},
+    {q:'Who led the Nazi party in Germany?',o:['Joseph Stalin','Benito Mussolini','Adolf Hitler','Francisco Franco'],c:2,e:'Adolf Hitler led the Nazi party.'},
+    {q:'Which battle ended Napoleon\'s rule?',o:['Battle of Austerlitz','Battle of Trafalgar','Battle of Waterloo','Battle of Borodino'],c:2,e:'Napoleon was defeated at the Battle of Waterloo in 1815.'},
+  ],
+  geography:[
+    {q:'What is the largest country by area?',o:['China','Canada','USA','Russia'],c:3,e:'Russia is the largest country by area.'},
+    {q:'What is the capital of Australia?',o:['Sydney','Melbourne','Canberra','Brisbane'],c:2,e:'Canberra is the capital of Australia.'},
+    {q:'Which is the longest river in the world?',o:['Amazon','Congo','Yangtze','Nile'],c:3,e:'The Nile is the longest river at 6,650 km.'},
+    {q:'What is the smallest country in the world?',o:['Monaco','San Marino','Liechtenstein','Vatican City'],c:3,e:'Vatican City is the smallest country in the world.'},
+    {q:'Which continent has the most countries?',o:['Asia','Europe','South America','Africa'],c:3,e:'Africa has the most countries with 54.'},
+    {q:'What is the tallest mountain in the world?',o:['K2','Kangchenjunga','Mount Everest','Lhotse'],c:2,e:'Mount Everest is the tallest at 8,849m.'},
+    {q:'In which ocean is the Bermuda Triangle?',o:['Pacific','Indian','Arctic','Atlantic'],c:3,e:'The Bermuda Triangle is in the Atlantic Ocean.'},
+    {q:'What is the capital of Japan?',o:['Osaka','Kyoto','Tokyo','Hiroshima'],c:2,e:'Tokyo is the capital of Japan.'},
+    {q:'Which country has the most natural lakes?',o:['Russia','USA','Brazil','Canada'],c:3,e:'Canada has more lakes than any other country.'},
+    {q:'What is the driest desert on Earth?',o:['Sahara','Gobi','Atacama','Arabian'],c:2,e:'The Atacama Desert in Chile is the driest on Earth.'},
+    {q:'What is the capital of Brazil?',o:['Rio de Janeiro','Sao Paulo','Brasilia','Salvador'],c:2,e:'Brasilia is the capital of Brazil.'},
+    {q:'Which country has the most population?',o:['USA','China','Russia','India'],c:3,e:'India recently surpassed China as the most populous country.'},
+    {q:'What is the currency of Japan?',o:['Yuan','Won','Yen','Ringgit'],c:2,e:'Japan\'s currency is the Yen.'},
+    {q:'Which sea is the saltiest in the world?',o:['Red Sea','Mediterranean','Dead Sea','Caspian Sea'],c:2,e:'The Dead Sea is the saltiest body of water on Earth.'},
+    {q:'What is the largest ocean?',o:['Atlantic','Indian','Arctic','Pacific'],c:3,e:'The Pacific Ocean is the largest ocean.'},
+    {q:'In which country is the Amazon rainforest mostly located?',o:['Colombia','Peru','Bolivia','Brazil'],c:3,e:'About 60% of the Amazon rainforest is in Brazil.'},
+    {q:'What is the capital of Canada?',o:['Toronto','Montreal','Vancouver','Ottawa'],c:3,e:'Ottawa is the capital of Canada.'},
+    {q:'Which country has the most volcanoes?',o:['Japan','Philippines','Iceland','Indonesia'],c:3,e:'Indonesia has more volcanoes than any other country.'},
+    {q:'What is the name of the world\'s largest coral reef?',o:['Mesoamerican Reef','Great Barrier Reef','Coral Triangle','Red Sea Reef'],c:1,e:'The Great Barrier Reef in Australia is the largest coral reef.'},
+    {q:'Which African country has the most pyramids?',o:['Egypt','Libya','Morocco','Sudan'],c:3,e:'Sudan has more ancient pyramids than Egypt.'},
+  ],
+  pop_culture:[
+    {q:'What colour is Pikachu?',o:['Red','Blue','Yellow','Green'],c:2,e:'Pikachu is yellow.'},
+    {q:'Which animated show features Homer and Bart?',o:['Family Guy','South Park','Futurama','The Simpsons'],c:3,e:'Homer and Bart are characters in The Simpsons.'},
+    {q:'What does Marvel stand for in MCU?',o:['Most Awesome Really Very Exciting Legends','Nothing — it\'s just a name','Marvel Animation Records Ventures Entertainment Legends','Magazine And Research VErtuoso League'],c:1,e:'Marvel is just a name — it doesn\'t stand for anything.'},
+    {q:'Which show features dragons and "The Iron Throne"?',o:['The Witcher','Outlander','Game of Thrones','Vikings'],c:2,e:'Game of Thrones features the Iron Throne and dragons.'},
+    {q:'What is the name of Batman\'s butler?',o:['James','Alfred','Edwin','Harold'],c:1,e:"Batman's butler is named Alfred Pennyworth."},
+    {q:'Which superhero wears a red and blue suit and climbs walls?',o:['Batman','Iron Man','Spider-Man','Ant-Man'],c:2,e:'Spider-Man wears a red and blue suit and can climb walls.'},
+    {q:'What is the name of the fictional school in Harry Potter?',o:['Beauxbatons','Durmstrang','Ilvermorny','Hogwarts'],c:3,e:'Harry Potter attends Hogwarts School of Witchcraft and Wizardry.'},
+    {q:'What animal is Simba in The Lion King?',o:['Tiger','Leopard','Cheetah','Lion'],c:3,e:'Simba is a lion in The Lion King.'},
+    {q:'Which Netflix show is set in Hawkins Indiana?',o:['Dark','Black Mirror','Stranger Things','The OA'],c:2,e:'Stranger Things is set in Hawkins Indiana.'},
+    {q:'What is the name of the main character in Breaking Bad?',o:['Jesse Pinkman','Walter White','Hank Schrader','Mike Ehrmantraut'],c:1,e:'Walter White is the main character in Breaking Bad.'},
+    {q:'Which Marvel hero carries a shield?',o:['Iron Man','Thor','Captain America','Black Panther'],c:2,e:'Captain America carries a vibranium shield.'},
+    {q:'What colour lightsaber does Darth Vader use?',o:['Blue','Green','Purple','Red'],c:3,e:'Darth Vader uses a red lightsaber.'},
+    {q:'Who plays Eleven in Stranger Things?',o:['Sadie Sink','Millie Bobby Brown','Natalia Dyer','Maya Hawke'],c:1,e:'Millie Bobby Brown plays Eleven in Stranger Things.'},
+    {q:'What is the name of the kingdom in Frozen?',o:['Narnia','Arendelle','Agrabah','Corona'],c:1,e:'Elsa and Anna are princesses of Arendelle.'},
+    {q:'How many Infinity Stones are there in the MCU?',o:['4','5','6','7'],c:2,e:'There are 6 Infinity Stones in the MCU.'},
+    {q:'What is the Mandalorian\'s catchphrase?',o:['This is the run','This is the way','The Force is strong','I have spoken'],c:1,e:'"This is the way" is the Mandalorian\'s creed.'},
+    {q:'Which show features the character Daenerys Targaryen?',o:['The Witcher','Vikings','Game of Thrones','Outlander'],c:2,e:'Daenerys Targaryen is in Game of Thrones.'},
+    {q:'What colour is the Hulk?',o:['Blue','Red','Green','Purple'],c:2,e:'The Hulk is green.'},
+    {q:'Which animated film features a rat who wants to be a chef?',o:['Ratatouille','Coraline','Bee Movie','Over the Hedge'],c:0,e:'Ratatouille (2007) features Remy the rat chef.'},
+    {q:'What is the name of the clownfish in Finding Nemo?',o:['Finn','Nemo','Gill','Dory'],c:1,e:"The clownfish is named Nemo."},
+  ],
+  vehicles:[
+    {q:'What is the fastest production car in the world?',o:['Bugatti Chiron','Koenigsegg Jesko','SSC Tuatara','Hennessey Venom'],c:2,e:'The SSC Tuatara holds the production car speed record.'},
+    {q:'What country invented the car?',o:['USA','France','England','Germany'],c:3,e:'Karl Benz built the first true automobile in Germany in 1885.'},
+    {q:'What fuel do most commercial aeroplanes use?',o:['Petrol','Kerosene (Jet fuel)','Diesel','LPG'],c:1,e:'Commercial aircraft use kerosene-based jet fuel.'},
+    {q:'How many wheels does a standard car have?',o:['3','4','5','6'],c:1,e:'A standard car has 4 wheels.'},
+    {q:'What is the speed of sound (approx)?',o:['900 km/h','1100 km/h','1235 km/h','1500 km/h'],c:2,e:'The speed of sound is approximately 1235 km/h.'},
+    {q:'Which car brand has the prancing horse logo?',o:['Lamborghini','Porsche','Ferrari','Maserati'],c:2,e:'Ferrari uses the prancing horse (cavallino rampante) logo.'},
+    {q:'What does SUV stand for?',o:['Super Utility Vehicle','Sport Utility Vehicle','Standard Urban Vehicle','Speed Utility Vehicle'],c:1,e:'SUV stands for Sport Utility Vehicle.'},
+    {q:'What was the first country to introduce high-speed rail?',o:['France','Germany','China','Japan'],c:3,e:'Japan introduced the Shinkansen bullet train in 1964.'},
+    {q:'How many cylinders does a V8 engine have?',o:['4','6','8','10'],c:2,e:'A V8 engine has 8 cylinders arranged in a V shape.'},
+    {q:'What is the name of Elon Musk\'s electric car company?',o:['Rivian','Lucid','Tesla','NIO'],c:2,e:'Elon Musk is CEO of Tesla.'},
+    {q:'What does F1 stand for in Formula 1?',o:['First Formula','Formula One','Fast One','Formula First'],c:1,e:'F1 stands for Formula One.'},
+    {q:'Which motorcycle brand uses the tagline "Live to Ride"?',o:['Honda','Yamaha','Harley-Davidson','Ducati'],c:2,e:'Harley-Davidson uses "Live to Ride Ride to Live".'},
+    {q:'What is the world\'s largest passenger plane?',o:['Boeing 747','Boeing 777','Airbus A380','Airbus A350'],c:2,e:'The Airbus A380 is the world\'s largest passenger aircraft.'},
+    {q:'What colour are the taxi cabs in New York?',o:['Green','Black','Blue','Yellow'],c:3,e:'New York City taxis are famously yellow.'},
+    {q:'How many wheels does a bicycle have?',o:['1','2','3','4'],c:1,e:'A bicycle has 2 wheels.'},
+  ],
+  space:[
+    {q:'How many Earth years does it take Pluto to orbit the Sun?',o:['84 years','165 years','248 years','90 years'],c:2,e:'Pluto takes about 248 Earth years to orbit the Sun.'},
+    {q:'What is the name of the galaxy we live in?',o:['Andromeda','Sombrero','Whirlpool','Milky Way'],c:3,e:'We live in the Milky Way galaxy.'},
+    {q:'How many moons does Mars have?',o:['0','1','2','3'],c:2,e:'Mars has 2 moons: Phobos and Deimos.'},
+    {q:'What is the Sun made of?',o:['Rock and metal','Gas (plasma)','Fire','Lava'],c:1,e:'The Sun is a giant ball of plasma mostly hydrogen and helium.'},
+    {q:'Which planet is closest to the Sun?',o:['Venus','Earth','Mercury','Mars'],c:2,e:'Mercury is the closest planet to the Sun.'},
+    {q:'What is the name of NASA\'s most famous space telescope?',o:['Kepler','Chandra','Hubble','Spitzer'],c:2,e:'The Hubble Space Telescope is the most famous.'},
+    {q:'What is a light year?',o:['The speed of light','The distance light travels in one year','One billion km','The age of the universe'],c:1,e:'A light year is the distance light travels in one year (about 9.46 trillion km).'},
+    {q:'Which planet has a Great Red Spot?',o:['Saturn','Mars','Neptune','Jupiter'],c:3,e:'Jupiter\'s Great Red Spot is a giant storm.'},
+    {q:'What is the closest star to Earth?',o:['Betelgeuse','Sirius','Proxima Centauri','Vega'],c:2,e:'Proxima Centauri is the closest star at 4.24 light years away.'},
+    {q:'How old is the universe approximately?',o:['4.5 billion years','10 billion years','13.8 billion years','20 billion years'],c:2,e:'The universe is approximately 13.8 billion years old.'},
+    {q:'What is the name of the force that pulls you to Earth?',o:['Magnetism','Friction','Gravity','Tension'],c:2,e:'Gravity pulls objects towards Earth.'},
+    {q:'Which planet has rings?',o:['Only Saturn','Saturn and Jupiter','Saturn Uranus Neptune Jupiter','Only Jupiter'],c:2,e:'Saturn Uranus Neptune and Jupiter all have rings.'},
+    {q:'What is a black hole?',o:['A hole in space','An empty region','A region of space with gravity so strong nothing escapes','A dead star'],c:2,e:'A black hole has gravity so strong that not even light can escape.'},
+    {q:'In what year did humans first land on Mars?',o:['2025','2030','2035','Never yet'],c:3,e:'As of 2024 humans have not yet landed on Mars.'},
+    {q:'What type of star is our Sun?',o:['Red giant','Blue dwarf','Yellow dwarf','White dwarf'],c:2,e:'Our Sun is a yellow dwarf star.'},
+  ],
+  australia:[
+    {q:'What is the capital of Australia?',o:['Sydney','Melbourne','Canberra','Brisbane'],c:2,e:'Canberra is the capital of Australia.'},
+    {q:'What is Australia\'s national animal?',o:['Koala','Kangaroo','Wombat','Platypus'],c:1,e:'The kangaroo is on Australia\'s coat of arms.'},
+    {q:'What is the largest city in Australia?',o:['Canberra','Melbourne','Brisbane','Sydney'],c:3,e:'Sydney is the largest city in Australia.'},
+    {q:'What is the name of Australia\'s famous rock?',o:['Ayers Mountain','Devil\'s Marbles','Uluru','Kings Canyon'],c:2,e:'Uluru (formerly Ayers Rock) is Australia\'s most famous landmark.'},
+    {q:'Which ocean is on the east coast of Australia?',o:['Indian Ocean','Pacific Ocean','Southern Ocean','Tasman Sea'],c:1,e:'The Pacific Ocean is on Australia\'s east coast.'},
+    {q:'What is the national sport of Australia?',o:['Rugby','Cricket','AFL','Swimming'],c:1,e:'Cricket is widely considered Australia\'s national sport.'},
+    {q:'What animal is unique to Australia and lays eggs?',o:['Koala','Wombat','Platypus','Numbat'],c:2,e:'The platypus is a mammal that lays eggs.'},
+    {q:'What is the Great Barrier Reef?',o:['A mountain range','The world\'s largest coral reef','A chain of islands','An underwater cave system'],c:1,e:'The Great Barrier Reef is the world\'s largest coral reef system.'},
+    {q:'What colour is the Australian flag\'s background?',o:['Red','White','Green','Blue'],c:3,e:'The Australian flag has a blue background.'},
+    {q:'What is the name of Australia\'s famous Sydney landmark?',o:['The Gateway Bridge','The Opera House','The Harbour Tower','The Arch Bridge'],c:1,e:'The Sydney Opera House is one of the world\'s most iconic buildings.'},
+  ],
+  maths:[
+    {q:'What is 15% of 200?',o:['25','30','35','40'],c:1,e:'15% of 200 = 0.15 x 200 = 30.'},
+    {q:'What is the square root of 144?',o:['10','11','12','13'],c:2,e:'12 x 12 = 144.'},
+    {q:'How many sides does a hexagon have?',o:['5','6','7','8'],c:1,e:'A hexagon has 6 sides.'},
+    {q:'What is pi (π) approximately equal to?',o:['2.14','3.14','4.14','1.41'],c:1,e:'Pi is approximately 3.14159.'},
+    {q:'What is 7 x 8?',o:['54','56','58','60'],c:1,e:'7 x 8 = 56.'},
+    {q:'What is 100 divided by 4?',o:['20','25','30','40'],c:1,e:'100 ÷ 4 = 25.'},
+    {q:'How many degrees are in a right angle?',o:['45°','60°','90°','180°'],c:2,e:'A right angle is 90 degrees.'},
+    {q:'What is 2 to the power of 10?',o:['512','1000','1024','2048'],c:2,e:'2^10 = 1024.'},
+    {q:'What is the perimeter of a square with sides of 5?',o:['10','15','20','25'],c:2,e:'Perimeter = 4 x 5 = 20.'},
+    {q:'What is 0.5 as a percentage?',o:['5%','25%','50%','0.5%'],c:2,e:'0.5 = 50%.'},
+  ],
+  random:[
+    {q:'What is the most spoken language in the world?',o:['English','Spanish','Hindi','Mandarin Chinese'],c:3,e:'Mandarin Chinese has the most native speakers.'},
+    {q:'How many colours are in a rainbow?',o:['5','6','7','8'],c:2,e:'A rainbow has 7 colours.'},
+    {q:'What is the hardest game in chess?',o:['Opening','Middlegame','Endgame','There is no hardest part'],c:1,e:'The middlegame is generally considered the most complex.'},
+    {q:'What is the most popular sport in the world?',o:['Basketball','Cricket','Football (Soccer)','Tennis'],c:2,e:'Football (soccer) is the most popular sport globally.'},
+    {q:'How many letters are in the English alphabet?',o:['24','25','26','27'],c:2,e:'The English alphabet has 26 letters.'},
+    {q:'What year was the internet invented?',o:['1969','1979','1989','1999'],c:0,e:'ARPANET the predecessor to the internet was created in 1969.'},
+    {q:'What is the most common eye colour in the world?',o:['Blue','Green','Hazel','Brown'],c:3,e:'Brown is by far the most common eye colour worldwide.'},
+    {q:'How many seconds are in an hour?',o:['1200','2400','3600','4800'],c:2,e:'60 minutes x 60 seconds = 3600 seconds per hour.'},
+    {q:'What is the longest word in the English dictionary?',o:['Supercalifragilisticexpialidocious','Pneumonoultramicroscopicsilicovolcanoconiosis','Antidisestablishmentarianism','Floccinaucinihilipilification'],c:1,e:'Pneumonoultramicroscopicsilicovolcanoconiosis has 45 letters.'},
+    {q:'Which planet in our solar system has the most moons?',o:['Jupiter','Saturn','Uranus','Neptune'],c:1,e:'Saturn has 146 confirmed moons.'},
+  ],
+};
+
 function getFallbackQs(sub){
   const s=sub.toLowerCase();
-  const banks={
-    movies:[
-      {q:'Who directed the 1997 film Titanic?',options:['Steven Spielberg','James Cameron','Christopher Nolan','Ridley Scott'],correct:1,explanation:'James Cameron directed Titanic.'},
-      {q:'Which film features the quote "You talking to me?"',options:['The Godfather','Scarface','Taxi Driver','Goodfellas'],correct:2,explanation:'Robert De Niro says this in Taxi Driver (1976).'},
-      {q:'Which actor played Iron Man in the MCU?',options:['Chris Evans','Mark Ruffalo','Robert Downey Jr.','Chris Hemsworth'],correct:2,explanation:'Robert Downey Jr. played Tony Stark / Iron Man.'},
-      {q:'What was the first Pixar feature film?',options:["A Bug's Life",'Toy Story','Finding Nemo','Monsters Inc'],correct:1,explanation:'Toy Story (1995) was Pixar\'s first feature film.'},
-      {q:'Who directed Inception (2010)?',options:['Ridley Scott','Christopher Nolan','Denis Villeneuve','David Fincher'],correct:1,explanation:'Christopher Nolan directed Inception.'},
-      {q:'What colour pill does Neo take in The Matrix?',options:['Blue','Green','Red','Yellow'],correct:2,explanation:'Neo takes the red pill to learn the truth.'},
-      {q:'In which film does a character say "I\'ll be back"?',options:['RoboCop','The Terminator','Predator','Total Recall'],correct:1,explanation:'Arnold Schwarzenegger says this in The Terminator (1984).'},
-      {q:'Which movie won the first ever Best Picture Oscar?',options:['Wings','Sunrise','The Jazz Singer','Chang'],correct:0,explanation:'Wings (1927) won the first Best Picture Oscar.'},
-      {q:'What is the highest grossing film ever?',options:['Titanic','Avatar','Avengers: Endgame','Avatar: The Way of Water'],correct:2,explanation:'Avengers: Endgame grossed over $2.79 billion.'},
-      {q:'Which studio produced the Lion King (1994)?',options:['Pixar','DreamWorks','Disney','Universal'],correct:2,explanation:'The Lion King was produced by Walt Disney Animation.'},
-    ],
-    games:[
-      {q:'What is the best-selling video game of all time?',options:['Minecraft','Tetris','GTA V','Wii Sports'],correct:0,explanation:'Minecraft has sold over 238 million copies worldwide.'},
-      {q:'What is the name of the princess in Super Mario Bros?',options:['Zelda','Peach','Daisy','Rosalina'],correct:1,explanation:'Princess Peach is the princess Mario rescues.'},
-      {q:'Which game features the character Master Chief?',options:['Gears of War','Halo','Call of Duty','Destiny'],correct:1,explanation:'Master Chief is the protagonist of the Halo series.'},
-      {q:'What year was Fortnite Battle Royale released?',options:['2015','2016','2017','2018'],correct:2,explanation:'Fortnite Battle Royale launched in September 2017.'},
-      {q:'What are the ghosts in Pac-Man called?',options:['Spooky Pinky Creepy Clyde','Blinky Pinky Inky Clyde','Red Pink Blue Orange','Chase Ambush Scatter Run'],correct:1,explanation:'The ghosts are Blinky, Pinky, Inky, and Clyde.'},
-      {q:'In Among Us what are the two teams?',options:['Aliens and Humans','Crewmates and Impostors','Players and Killers','Good and Evil'],correct:1,explanation:'Players are either Crewmates or Impostors.'},
-      {q:'What company makes the PlayStation?',options:['Microsoft','Nintendo','Sony','Sega'],correct:2,explanation:'Sony makes the PlayStation consoles.'},
-      {q:'In Minecraft what is the strongest material?',options:['Gold','Iron','Diamond','Netherite'],correct:3,explanation:'Netherite is the strongest material in Minecraft.'},
-      {q:'Which game has the tagline "Gotta catch them all"?',options:['Digimon','Monster Hunter','Pokemon','Yo-kai Watch'],correct:2,explanation:'Pokemon\'s famous tagline is Gotta catch \'em all.'},
-      {q:'What is the main currency in The Legend of Zelda?',options:['Gold','Coins','Rupees','Gems'],correct:2,explanation:'Rupees are the currency in Zelda games.'},
-    ],
-    sports:[
-      {q:'How many players are on a standard soccer team?',options:['9','10','11','12'],correct:2,explanation:'A football/soccer team has 11 players on the pitch.'},
-      {q:'Which country has won the most FIFA World Cups?',options:['Germany','Argentina','Brazil','Italy'],correct:2,explanation:'Brazil has won the World Cup 5 times.'},
-      {q:'In tennis what is the term for zero points?',options:['Zero','Nil','Love','Nought'],correct:2,explanation:'In tennis zero points is called love.'},
-      {q:'How many rings are on the Olympic flag?',options:['4','5','6','7'],correct:1,explanation:'The Olympic flag has 5 interlocking rings.'},
-      {q:'In basketball how many points is a shot beyond the arc?',options:['1','2','3','4'],correct:2,explanation:'A shot beyond the arc is worth 3 points.'},
-      {q:'Which sport uses a shuttlecock?',options:['Squash','Badminton','Tennis','Racquetball'],correct:1,explanation:'Badminton uses a shuttlecock.'},
-      {q:'How long is a marathon in kilometres?',options:['40km','41km','42.195km','45km'],correct:2,explanation:'A marathon is 42.195 kilometres long.'},
-      {q:'In cricket how many balls are in an over?',options:['4','5','6','8'],correct:2,explanation:'An over consists of 6 balls.'},
-      {q:'How many holes are on a standard golf course?',options:['9','12','18','21'],correct:2,explanation:'A standard golf course has 18 holes.'},
-      {q:'What sport is played at Wimbledon?',options:['Squash','Badminton','Tennis','Racquetball'],correct:2,explanation:'Wimbledon is the most famous tennis Grand Slam.'},
-    ],
-    animals:[
-      {q:'What is the largest animal on Earth?',options:['African Elephant','Blue Whale','Colossal Squid','Giraffe'],correct:1,explanation:'The blue whale is the largest animal on Earth.'},
-      {q:'How many hearts does an octopus have?',options:['1','2','3','4'],correct:2,explanation:'An octopus has 3 hearts.'},
-      {q:'What is a group of lions called?',options:['Pack','Herd','Pride','Flock'],correct:2,explanation:'A group of lions is called a pride.'},
-      {q:'How many legs does a spider have?',options:['6','8','10','12'],correct:1,explanation:'Spiders have 8 legs.'},
-      {q:'What is the fastest land animal?',options:['Lion','Cheetah','Greyhound','Pronghorn'],correct:1,explanation:'The cheetah can reach speeds up to 120 km/h.'},
-      {q:'What is a baby kangaroo called?',options:['Cub','Kitten','Joey','Pup'],correct:2,explanation:'A baby kangaroo is called a joey.'},
-      {q:'Which is the only mammal capable of true flight?',options:['Flying Squirrel','Sugar Glider','Bat','Colugo'],correct:2,explanation:'Bats are the only flying mammals.'},
-      {q:'What animal has the longest neck?',options:['Camel','Giraffe','Ostrich','Llama'],correct:1,explanation:'Giraffes have the longest necks of any living animal.'},
-      {q:'How many legs does an insect have?',options:['4','6','8','10'],correct:1,explanation:'All insects have 6 legs.'},
-      {q:'What is the largest land animal?',options:['Hippo','White Rhino','African Elephant','Giraffe'],correct:2,explanation:'The African elephant is the largest land animal.'},
-    ],
-    music:[
-      {q:'How many strings does a standard guitar have?',options:['4','5','6','7'],correct:2,explanation:'A standard guitar has 6 strings.'},
-      {q:'Which band performed Bohemian Rhapsody?',options:['The Beatles','Led Zeppelin','Queen','The Rolling Stones'],correct:2,explanation:'Bohemian Rhapsody was by Queen in 1975.'},
-      {q:'What is the best-selling album of all time?',options:['Thriller','Back in Black','The Dark Side of the Moon','Hotel California'],correct:0,explanation:"Michael Jackson's Thriller has sold over 66 million copies."},
-      {q:'How many keys does a standard piano have?',options:['76','82','88','92'],correct:2,explanation:'A standard piano has 88 keys.'},
-      {q:'Which country does ABBA come from?',options:['Norway','Denmark','Finland','Sweden'],correct:3,explanation:'ABBA is a Swedish pop group.'},
-      {q:'What does BPM stand for in music?',options:['Bass Per Measure','Beats Per Minute','Bars Per Movement','Beat Pattern Method'],correct:1,explanation:'BPM stands for Beats Per Minute.'},
-      {q:'Who is the King of Rock and Roll?',options:['Chuck Berry','Little Richard','Elvis Presley','Jerry Lee Lewis'],correct:2,explanation:'Elvis Presley is known as the King of Rock and Roll.'},
-      {q:'What is the lowest male singing voice?',options:['Baritone','Bass','Tenor','Bass-baritone'],correct:1,explanation:'Bass is the lowest male singing voice.'},
-      {q:'What year did The Beatles break up?',options:['1968','1969','1970','1971'],correct:2,explanation:'The Beatles officially broke up in 1970.'},
-      {q:'Which singer is known as the Queen of Pop?',options:['Whitney Houston','Mariah Carey','Madonna','Beyonce'],correct:2,explanation:'Madonna is widely known as the Queen of Pop.'},
-    ],
-    food:[
-      {q:'What is the main ingredient in guacamole?',options:['Tomato','Avocado','Lime','Onion'],correct:1,explanation:'Avocado is the main ingredient in guacamole.'},
-      {q:'Which country is sushi originally from?',options:['China','Korea','Japan','Thailand'],correct:2,explanation:'Sushi originated in Japan.'},
-      {q:'What type of pastry is a croissant made from?',options:['Shortcrust','Choux','Puff','Filo'],correct:2,explanation:'Croissants are made from puff/laminated pastry.'},
-      {q:'Which nut is used to make marzipan?',options:['Walnut','Cashew','Almond','Hazelnut'],correct:2,explanation:'Marzipan is made from ground almonds.'},
-      {q:'What is the most consumed beverage after water?',options:['Coffee','Beer','Tea','Orange Juice'],correct:2,explanation:'Tea is the second most consumed beverage.'},
-      {q:'What fruit is wine made from?',options:['Apple','Grape','Plum','Berry'],correct:1,explanation:'Wine is made from fermented grapes.'},
-      {q:'What country invented pizza?',options:['USA','France','Italy','Greece'],correct:2,explanation:'Pizza was invented in Naples, Italy.'},
-      {q:'What gives bread its fluffy texture?',options:['Salt','Sugar','Yeast','Flour'],correct:2,explanation:'Yeast produces CO2 that makes bread rise.'},
-      {q:'What is tofu made from?',options:['Almonds','Coconut','Soy beans','Chickpeas'],correct:2,explanation:'Tofu is made from curdled soy milk.'},
-      {q:'What is the spiciest chilli pepper in the world?',options:['Habanero','Carolina Reaper','Ghost Pepper','Scorpion'],correct:1,explanation:'The Carolina Reaper is currently the hottest chilli.'},
-    ],
-    science:[
-      {q:'What is the chemical symbol for gold?',options:['Go','Gd','Au','Ag'],correct:2,explanation:"Gold's symbol Au comes from the Latin aurum."},
-      {q:'How many planets are in our solar system?',options:['7','8','9','10'],correct:1,explanation:'There are 8 planets since Pluto was reclassified in 2006.'},
-      {q:'What is the most abundant gas in Earth\'s atmosphere?',options:['Oxygen','Carbon Dioxide','Argon','Nitrogen'],correct:3,explanation:'Nitrogen makes up about 78% of Earth\'s atmosphere.'},
-      {q:'What is the powerhouse of the cell?',options:['Nucleus','Ribosome','Mitochondria','Golgi Apparatus'],correct:2,explanation:'The mitochondria produce energy (ATP) for the cell.'},
-      {q:'What planet is known as the Red Planet?',options:['Jupiter','Venus','Mars','Saturn'],correct:2,explanation:'Mars appears red due to iron oxide on its surface.'},
-      {q:'What is the hardest natural substance?',options:['Quartz','Titanium','Diamond','Graphene'],correct:2,explanation:'Diamond is the hardest naturally occurring substance.'},
-      {q:'How many bones are in the adult human body?',options:['186','206','226','246'],correct:1,explanation:'The adult human body has 206 bones.'},
-      {q:'What is the atomic number of carbon?',options:['4','6','8','12'],correct:1,explanation:'Carbon has 6 protons so its atomic number is 6.'},
-      {q:'What force keeps planets orbiting the sun?',options:['Magnetism','Electrostatic Force','Gravity','Nuclear Force'],correct:2,explanation:'Gravity keeps planets in orbit.'},
-      {q:'What is H2O commonly known as?',options:['Oxygen','Hydrogen','Water','Salt'],correct:2,explanation:'H2O is the chemical formula for water.'},
-    ],
-    internet:[
-      {q:'What does HTTP stand for?',options:['HyperText Transfer Protocol','High Tech Transfer Process','HyperText Transmission Program','Home Transfer Text Protocol'],correct:0,explanation:'HTTP stands for HyperText Transfer Protocol.'},
-      {q:'What year was YouTube founded?',options:['2003','2004','2005','2006'],correct:2,explanation:'YouTube was founded in February 2005.'},
-      {q:'What does GIF stand for?',options:['Graphics Interchange Format','Global Image File','General Image Format','Graphics Information File'],correct:0,explanation:'GIF stands for Graphics Interchange Format.'},
-      {q:'Which company owns Instagram?',options:['Google','Twitter/X','Meta','Snapchat'],correct:2,explanation:'Meta (formerly Facebook) acquired Instagram in 2012.'},
-      {q:'What does URL stand for?',options:['Uniform Resource Locator','Universal Reference Link','Unique Resource Location','Unified Resource Listing'],correct:0,explanation:'URL stands for Uniform Resource Locator.'},
-      {q:'Which company makes Chrome browser?',options:['Microsoft','Apple','Mozilla','Google'],correct:3,explanation:'Google Chrome is made by Google.'},
-      {q:'What is the most visited website in the world?',options:['YouTube','Facebook','Google','Amazon'],correct:2,explanation:'Google.com is the most visited website globally.'},
-      {q:'What year was Twitter (now X) founded?',options:['2004','2005','2006','2007'],correct:2,explanation:'Twitter was founded in March 2006.'},
-      {q:'What does Wi-Fi actually stand for?',options:['Wireless Fidelity','Wide Frequency','Wireless Fiber','Nothing - it is a brand name'],correct:3,explanation:"Wi-Fi doesn't stand for anything - it's just a brand name."},
-      {q:'Which company owns WhatsApp?',options:['Apple','Google','Meta','Microsoft'],correct:2,explanation:'Meta (Facebook) acquired WhatsApp in 2014.'},
-    ],
-  };
-
   let qs=null;
-  if(s.includes('movie')||s.includes('film')||s.includes('tv')||s.includes('cinema')||s.includes('show'))qs=banks.movies;
-  else if(s.includes('game')||s.includes('gaming')||s.includes('video')||s.includes('minecraft')||s.includes('fortnite'))qs=banks.games;
-  else if(s.includes('sport')||s.includes('football')||s.includes('soccer')||s.includes('basketball')||s.includes('tennis')||s.includes('cricket')||s.includes('golf')||s.includes('olympic'))qs=banks.sports;
-  else if(s.includes('animal')||s.includes('nature')||s.includes('wildlife')||s.includes('creature')||s.includes('bird')||s.includes('fish'))qs=banks.animals;
-  else if(s.includes('music')||s.includes('song')||s.includes('band')||s.includes('artist')||s.includes('album')||s.includes('singer'))qs=banks.music;
-  else if(s.includes('food')||s.includes('drink')||s.includes('cuisine')||s.includes('cook')||s.includes('recipe')||s.includes('eat'))qs=banks.food;
-  else if(s.includes('science')||s.includes('space')||s.includes('biology')||s.includes('physics')||s.includes('chemistry')||s.includes('planet')||s.includes('earth'))qs=banks.science;
-  else if(s.includes('internet')||s.includes('meme')||s.includes('social')||s.includes('online')||s.includes('tech')||s.includes('web')||s.includes('app'))qs=banks.internet;
+  if(s.includes('movie')||s.includes('film')||s.includes('tv')||s.includes('cinema')||s.includes('show')||s.includes('actor')||s.includes('director'))qs=QB.movies;
+  else if(s.includes('game')||s.includes('gaming')||s.includes('video')||s.includes('minecraft')||s.includes('fortnite')||s.includes('playstation')||s.includes('xbox')||s.includes('nintendo'))qs=QB.games;
+  else if(s.includes('sport')||s.includes('football')||s.includes('soccer')||s.includes('basketball')||s.includes('tennis')||s.includes('cricket')||s.includes('golf')||s.includes('olympic')||s.includes('nba')||s.includes('nfl')||s.includes('rugby')||s.includes('swim')||s.includes('f1')||s.includes('formula'))qs=QB.sports;
+  else if(s.includes('animal')||s.includes('nature')||s.includes('wildlife')||s.includes('creature')||s.includes('bird')||s.includes('fish')||s.includes('dog')||s.includes('cat')||s.includes('insect')||s.includes('reptile')||s.includes('mammal')||s.includes('zoo'))qs=QB.animals;
+  else if(s.includes('music')||s.includes('song')||s.includes('band')||s.includes('artist')||s.includes('album')||s.includes('singer')||s.includes('rap')||s.includes('pop')||s.includes('rock')||s.includes('jazz'))qs=QB.music;
+  else if(s.includes('food')||s.includes('drink')||s.includes('cuisine')||s.includes('cook')||s.includes('recipe')||s.includes('eat')||s.includes('restaurant')||s.includes('chef')||s.includes('meal'))qs=QB.food;
+  else if(s.includes('space')||s.includes('nasa')||s.includes('star')||s.includes('planet')||s.includes('galaxy')||s.includes('universe')||s.includes('astronaut')||s.includes('rocket')||s.includes('moon')||s.includes('solar'))qs=QB.space;
+  else if(s.includes('science')||s.includes('biology')||s.includes('physics')||s.includes('chemistry')||s.includes('atom')||s.includes('cell')||s.includes('dna'))qs=QB.science;
+  else if(s.includes('internet')||s.includes('meme')||s.includes('social')||s.includes('online')||s.includes('tech')||s.includes('web')||s.includes('app')||s.includes('computer')||s.includes('software')||s.includes('coding')||s.includes('tiktok'))qs=QB.internet;
+  else if(s.includes('histor')||s.includes('war')||s.includes('ancient')||s.includes('medieval')||s.includes('empire')||s.includes('president')||s.includes('king')||s.includes('queen'))qs=QB.history;
+  else if(s.includes('geograph')||s.includes('country')||s.includes('capital')||s.includes('continent')||s.includes('ocean')||s.includes('mountain')||s.includes('river')||s.includes('city'))qs=QB.geography;
+  else if(s.includes('pop')||s.includes('superhero')||s.includes('marvel')||s.includes('dc')||s.includes('anime')||s.includes('cartoon')||s.includes('harry potter')||s.includes('disney')||s.includes('netflix')||s.includes('stranger things'))qs=QB.pop_culture;
+  else if(s.includes('car')||s.includes('truck')||s.includes('motorbike')||s.includes('motorcycle')||s.includes('bike')||s.includes('vehicle')||s.includes('plane')||s.includes('train')||s.includes('transport')||s.includes('aviation')||s.includes('formula'))qs=QB.vehicles;
+  else if(s.includes('australia')||s.includes('aussie')||s.includes('sydney')||s.includes('melbourne'))qs=QB.australia;
+  else if(s.includes('math')||s.includes('number')||s.includes('calcul')||s.includes('algebra')||s.includes('geometry')||s.includes('percent'))qs=QB.maths;
   else{
-    // Random mix from all banks
-    const all=Object.values(banks).flat();
+    if(typeof toast==='function')toast('Showing random general knowledge for this topic!','info');
+    const all=Object.values(QB).flat();
     qs=all.sort(()=>Math.random()-.5).slice(0,10);
   }
-  return [...qs].sort(()=>Math.random()-.5);
+  return [...qs].sort(()=>Math.random()-.5).slice(0,10).map(q=>({q:q.q,options:q.o,correct:q.c,explanation:q.e}));
+}
+
+// =====================================================================
+// CHARACTER ABILITIES
+// =====================================================================
+const CHAR_ABILITIES={
+  cat:{name:'Lucky Cat',desc:'+5% XP bonus',apply:(xp)=>Math.round(xp*1.05)},
+  fox:{name:'Cunning Fox',desc:'+10% coins bonus',applyCoins:(c)=>Math.round(c*1.1)},
+  robot:{name:'Precision AI',desc:'+2 seconds per question',extraTime:2},
+  wizard:{name:'Magic Hint',desc:'1 free 50/50 per quiz',freePU:'fifty'},
+  ninja:{name:'Speed Ninja',desc:'Bonus coins for fast answers',speedBonus:true},
+  owl:{name:'Wise Owl',desc:'+8% XP bonus',apply:(xp)=>Math.round(xp*1.08)},
+  dragon:{name:'Dragon Power',desc:'+20% coins bonus',applyCoins:(c)=>Math.round(c*1.2)},
+  unicorn:{name:'Magic Luck',desc:'Random chance of critical',critBoost:.15},
+  ghost:{name:'Phase Through',desc:'1 free skip per quiz',freePU:'skip'},
+  phoenix:{name:'Rebirth',desc:'+15% XP bonus',apply:(xp)=>Math.round(xp*1.15)},
+  crown:{name:'Royal Bonus',desc:'+25% XP and coins',apply:(xp)=>Math.round(xp*1.25),applyCoins:(c)=>Math.round(c*1.25)},
+  god:{name:'Zeus Power',desc:'+30% everything + critical boost',apply:(xp)=>Math.round(xp*1.3),applyCoins:(c)=>Math.round(c*1.3),critBoost:.25},
+  skull:{name:'Death\'s Gamble',desc:'Double or nothing on coins',gamble:true},
+  galaxy:{name:'Cosmic Vision',desc:'+2 free hints per quiz',freePUCount:2,freePU:'fifty'},
+  shark:{name:'Predator',desc:'Combo multiplier starts at 1.5x',comboBoost:true},
+  vampire:{name:'Life Drain',desc:'+5 coins per wrong answer recovered',wrongBonus:5},
+  fire:{name:'Inferno',desc:'+30% coins on fire streaks',streakBonus:.3},
+  demon:{name:'Dark Pact',desc:'+15% coins but -5% XP',applyCoins:(c)=>Math.round(c*1.15),apply:(xp)=>Math.round(xp*.95)},
+  angel:{name:'Divine Grace',desc:'+12% XP and coins',apply:(xp)=>Math.round(xp*1.12),applyCoins:(c)=>Math.round(c*1.12)},
+  odin:{name:"All-Father",desc:'+20% XP + free skip',apply:(xp)=>Math.round(xp*1.2),freePU:'skip'},
+  thor:{name:'Thunder God',desc:'+25% coins + crit boost',applyCoins:(c)=>Math.round(c*1.25),critBoost:.2},
+  loki:{name:'Trickster',desc:'Random XP or coin bonus each quiz',apply:(xp)=>Math.random()>.5?Math.round(xp*1.3):xp,applyCoins:(c)=>Math.random()>.5?Math.round(c*1.3):c},
+  poseidon:{name:'Sea King',desc:'+18% XP',apply:(xp)=>Math.round(xp*1.18)},
+  hades:{name:'Underworld',desc:'+15% coins on all answers',applyCoins:(c)=>Math.round(c*1.15)},
+  ares:{name:'God of War',desc:'+20% coins + crit boost',applyCoins:(c)=>Math.round(c*1.2),critBoost:.15},
+  athena:{name:'Goddess of Wisdom',desc:'+15% XP + free 50/50',apply:(xp)=>Math.round(xp*1.15),freePU:'fifty'},
+  shiva:{name:'Destroyer',desc:'+30% XP + big crit boost',apply:(xp)=>Math.round(xp*1.3),critBoost:.35},
+  thor:{name:'Thor',desc:'+25% coins + crit boost',applyCoins:(c)=>Math.round(c*1.25),critBoost:.2},
+  sigma:{name:'Sigma Grind',desc:'+15% XP',apply:(xp)=>Math.round(xp*1.15)},
+  gigachad:{name:'Gigachad Aura',desc:'+30% coins',applyCoins:(c)=>Math.round(c*1.3)},
+  npc:{name:'NPC Mode',desc:'+5% XP (it\'s giving nothing)',apply:(xp)=>Math.round(xp*1.05)},
+  skibidi:{name:'Skibidi Sigma',desc:'+50% coins',applyCoins:(c)=>Math.round(c*1.5)},
+  rizz:{name:'Max Rizz',desc:'+40% coins',applyCoins:(c)=>Math.round(c*1.4)},
+  vibe:{name:'Good Vibes',desc:'+10% XP + crit boost',apply:(xp)=>Math.round(xp*1.1),critBoost:.1},
+  based:{name:'Based',desc:'+20% coins',applyCoins:(c)=>Math.round(c*1.2)},
+  slay:{name:'Slay',desc:'+18% XP',apply:(xp)=>Math.round(xp*1.18)},
+  ratio:{name:'Ratio\'d',desc:'+12% XP and coins',apply:(xp)=>Math.round(xp*1.12),applyCoins:(c)=>Math.round(c*1.12)},
+  mewing:{name:'Mewing Mode',desc:'+8% XP (silent grind)',apply:(xp)=>Math.round(xp*1.08)},
+  void:{name:'Void Walker',desc:'+40% XP',apply:(xp)=>Math.round(xp*1.4)},
+  omega:{name:'Omega Force',desc:'+50% XP and coins + max crit',apply:(xp)=>Math.round(xp*1.5),applyCoins:(c)=>Math.round(c*1.5),critBoost:.5},
+  cosmos:{name:'Cosmic Power',desc:'+35% XP',apply:(xp)=>Math.round(xp*1.35)},
+  chaos:{name:'Pure Chaos',desc:'+25% XP and coins',apply:(xp)=>Math.round(xp*1.25),applyCoins:(c)=>Math.round(c*1.25)},
+  eternal:{name:'Eternal Being',desc:'+25% XP and coins',apply:(xp)=>Math.round(xp*1.25),applyCoins:(c)=>Math.round(c*1.25)},
+  time:{name:'Time Lord',desc:'+5 seconds per question',extraTime:5},
+  wyvern:{name:'Wyvern Rage',desc:'+22% XP',apply:(xp)=>Math.round(xp*1.22)},
+  titan:{name:'Titan Strength',desc:'+22% XP and coins',apply:(xp)=>Math.round(xp*1.22),applyCoins:(c)=>Math.round(c*1.22)},
+  valkyrie:{name:'Chosen One',desc:'+15% XP',apply:(xp)=>Math.round(xp*1.15)},
+  blackhole:{name:'Event Horizon',desc:'+28% XP',apply:(xp)=>Math.round(xp*1.28)},
+  gryphon:{name:'Griffin Power',desc:'+18% XP and coins',apply:(xp)=>Math.round(xp*1.18),applyCoins:(c)=>Math.round(c*1.18)},
+  leviathan:{name:'Sea Monster',desc:'+20% coins',applyCoins:(c)=>Math.round(c*1.2)},
+  djinn:{name:'Wish Granter',desc:'+25% coins + crit boost',applyCoins:(c)=>Math.round(c*1.25),critBoost:.12},
+  nebula:{name:'Nebula Power',desc:'+20% XP',apply:(xp)=>Math.round(xp*1.2)},
+  supernova:{name:'Supernova',desc:'+30% coins + huge crit',applyCoins:(c)=>Math.round(c*1.3),critBoost:.25},
+  astronaut:{name:'Space Explorer',desc:'+18% XP',apply:(xp)=>Math.round(xp*1.18)},
+  musician:{name:'Rock Star',desc:'+15% coins',applyCoins:(c)=>Math.round(c*1.15)},
+  detective:{name:'Sherlock Mode',desc:'+10% XP per quiz',apply:(xp)=>Math.round(xp*1.1)},
+};
+
+function getAbility(charId){return CHAR_ABILITIES[charId]||null;}
+
+// =====================================================================
+// RANKED MODE SYSTEM
+// =====================================================================
+const RANKS=[
+  {id:'bronze',   name:'Bronze',   icon:'🥉',min:0,    max:999,  color:'#cd7f32',bg:'linear-gradient(135deg,#cd7f32,#a0522d)',gain:15,loss:10},
+  {id:'silver',   name:'Silver',   icon:'🥈',min:1000, max:2499, color:'#a0a0a0',bg:'linear-gradient(135deg,#c0c0c0,#808080)',gain:15,loss:12},
+  {id:'gold',     name:'Gold',     icon:'🏅',min:2500, max:4999, color:'#ffd700',bg:'linear-gradient(135deg,#ffd700,#ff8c00)',gain:12,loss:15},
+  {id:'diamond',  name:'Diamond',  icon:'💎',min:5000, max:9999, color:'#00bcd4',bg:'linear-gradient(135deg,#b9f2ff,#00bcd4)',gain:10,loss:18},
+  {id:'master',   name:'Master',   icon:'👑',min:10000,max:99999,color:'#e91e63',bg:'linear-gradient(135deg,#9c27b0,#e91e63)',gain:8,loss:20},
+];
+
+const AI_OPPONENTS=[
+  {id:'rookie',  name:'Rookie Bot',   icon:'🤖',emoji:'🤖',accuracy:.40,desc:'Just started playing',reward:30,rp:15},
+  {id:'average', name:'Average Joe',  icon:'🧑',emoji:'👤',accuracy:.55,desc:'About as good as most',reward:50,rp:20},
+  {id:'smart',   name:'Quiz Shark',   icon:'🦈',emoji:'🦈',accuracy:.70,desc:'Knows their stuff',reward:80,rp:25},
+  {id:'genius',  name:'Galaxy Brain', icon:'🧠',emoji:'🧠',accuracy:.85,desc:'Terrifyingly good',reward:150,rp:30},
+  {id:'god',     name:'Omega',        icon:'⚡',emoji:'⚡',accuracy:.95,desc:'Almost unbeatable',reward:300,rp:40},
+];
+
+function getRank(rp){return RANKS.slice().reverse().find(r=>rp>=r.min)||RANKS[0];}
+
+function renderRanked(){
+  CU=getUser(CU.username);
+  const rp=CU.rankPoints||0;
+  const rank=getRank(rp);
+  const nextRank=RANKS[RANKS.findIndex(r=>r.id===rank.id)+1];
+  const progress=nextRank?Math.min(100,((rp-rank.min)/(nextRank.min-rank.min))*100):100;
+
+  document.getElementById('myRankDisplay').innerHTML=`
+    <div style="font-size:56px;margin-bottom:8px">${rank.icon}</div>
+    <div style="font-size:22px;font-weight:900;background:${rank.bg};-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">${rank.name}</div>
+    <div style="font-size:13px;color:var(--text3);margin-top:4px">${rp} RP</div>
+  `;
+  document.getElementById('myRankProgress').innerHTML=`
+    <div class="xp-bar-wrap" style="margin-top:8px">
+      <div class="rank-progress"><div class="rank-progress-fill" style="width:${progress}%;background:${rank.bg}"></div></div>
+      <div class="xp-label"><span>${rp} RP</span><span>${nextRank?nextRank.min+' RP to '+nextRank.name:'MAX RANK'}</span></div>
+    </div>
+  `;
+
+  document.getElementById('rankTiers').innerHTML=RANKS.map(r=>{
+    const active=r.id===rank.id;
+    return`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);${active?'font-weight:800':'opacity:.6'}">
+      <span style="font-size:20px">${r.icon}</span>
+      <div style="flex:1"><div style="font-size:13px;font-weight:700">${r.name}</div><div style="font-size:11px;color:var(--text3)">${r.min}+ RP</div></div>
+      ${active?'<span style="font-size:11px;font-weight:700;color:var(--primary)">YOU ARE HERE</span>':''}
+    </div>`;
+  }).join('');
+
+  document.getElementById('aiOpponentGrid').innerHTML=AI_OPPONENTS.map(a=>`
+    <div class="char-card" style="cursor:pointer" onclick="startRankedMatch('${a.id}')">
+      <div style="font-size:36px;margin-bottom:6px">${a.emoji}</div>
+      <div style="font-weight:800;font-size:13px">${a.name}</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:3px">${a.desc}</div>
+      <div style="font-size:11px;color:var(--coin-dark);font-weight:700;margin-top:5px">+${a.reward} coins if win</div>
+      <div style="font-size:10px;color:var(--primary);font-weight:700">±${a.rp} RP</div>
+    </div>
+  `).join('');
+}
+
+async function startRankedMatch(opponentId){
+  const opp=AI_OPPONENTS.find(a=>a.id===opponentId);
+  if(!opp)return;
+  const qs=getFallbackQs('random general knowledge');
+  // Simulate AI answers
+  const aiScore=qs.filter(()=>Math.random()<opp.accuracy).length;
+  // Player plays a real quiz
+  sessionStorage.setItem('rankedOpponent',JSON.stringify({...opp,aiScore}));
+  navTo('play');
+  setTimeout(()=>startQuiz('General Knowledge (Ranked)',false,true),100);
+}
+
+// =====================================================================
+// MISSIONS SYSTEM
+// =====================================================================
+const MISSION_DEFS={
+  daily:[
+    {id:'d_quiz3',      icon:'⚡',name:'Play 3 Quizzes',   desc:'Complete 3 quizzes today',         type:'quizzes_today',  target:3,  reward:{coins:100,xp:50}},
+    {id:'d_correct20',  icon:'✅',name:'20 Correct',       desc:'Answer 20 questions correctly',    type:'correct_today',  target:20, reward:{coins:80,xp:40}},
+    {id:'d_streak5',    icon:'🔥',name:'5 in a Row',       desc:'Get a 5-answer combo streak',      type:'combo_today',    target:5,  reward:{coins:120,xp:60}},
+    {id:'d_perfect',    icon:'⭐',name:'Perfect Quiz',     desc:'Score 10/10 on any quiz',          type:'perfect_today',  target:1,  reward:{coins:200,xp:100}},
+    {id:'d_daily',      icon:'📅',name:'Daily Challenge',  desc:'Complete today\'s daily challenge',type:'daily_today',    target:1,  reward:{coins:150,xp:75}},
+  ],
+  weekly:[
+    {id:'w_quiz15',     icon:'📚',name:'Weekly Grind',     desc:'Complete 15 quizzes this week',    type:'quizzes_week',   target:15, reward:{coins:500,xp:200}},
+    {id:'w_correct100', icon:'🧠',name:'100 Correct',      desc:'Get 100 correct answers this week',type:'correct_week',   target:100,reward:{coins:400,xp:180}},
+    {id:'w_ranked5',    icon:'⚔️',name:'Ranked Warrior',   desc:'Play 5 ranked matches',            type:'ranked_week',    target:5,  reward:{coins:600,xp:250}},
+    {id:'w_perfect3',   icon:'🌟',name:'Triple Perfect',   desc:'Get 3 perfect quizzes this week',  type:'perfect_week',   target:3,  reward:{coins:700,xp:300}},
+    {id:'w_lootbox',    icon:'📦',name:'Crate Opener',     desc:'Open 3 crates this week',          type:'crates_week',    target:3,  reward:{coins:300,xp:150}},
+  ],
+};
+
+function getMissionProgress(m){
+  CU=getUser(CU.username);
+  const prog=CU.missionProgress||{};
+  const t=today();const w=getWeekKey();
+  switch(m.type){
+    case 'quizzes_today': return prog[t+'_quizzes']||0;
+    case 'correct_today': return prog[t+'_correct']||0;
+    case 'combo_today':   return prog[t+'_maxcombo']||0;
+    case 'perfect_today': return prog[t+'_perfect']||0;
+    case 'daily_today':   return prog[t+'_daily']||0;
+    case 'quizzes_week':  return prog[w+'_quizzes']||0;
+    case 'correct_week':  return prog[w+'_correct']||0;
+    case 'ranked_week':   return prog[w+'_ranked']||0;
+    case 'perfect_week':  return prog[w+'_perfect']||0;
+    case 'crates_week':   return prog[w+'_crates']||0;
+    default: return 0;
+  }
+}
+
+function getWeekKey(){
+  const d=new Date();const jan1=new Date(d.getFullYear(),0,1);
+  const week=Math.ceil(((d-jan1)/86400000+jan1.getDay()+1)/7);
+  return d.getFullYear()+'_w'+week;
+}
+
+function isClaimable(m){
+  CU=getUser(CU.username);
+  const claimed=(CU.claimedMissions||[]);
+  const key=today()+'_'+m.id;
+  const wkey=getWeekKey()+'_'+m.id;
+  if(claimed.includes(key)||claimed.includes(wkey))return false;
+  return getMissionProgress(m)>=m.target;
+}
+
+function isClaimed(m){
+  CU=getUser(CU.username);
+  const claimed=(CU.claimedMissions||[]);
+  const key=today()+'_'+m.id;
+  const wkey=getWeekKey()+'_'+m.id;
+  return claimed.includes(key)||claimed.includes(wkey);
+}
+
+let missionTabMode='daily';
+function switchMissionTab(mode,btn){
+  missionTabMode=mode;
+  document.querySelectorAll('.mission-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMissions();
+}
+
+function renderMissions(){
+  CU=getUser(CU.username);
+  const defs=MISSION_DEFS[missionTabMode];
+  const next=new Date();
+  if(missionTabMode==='daily'){next.setDate(next.getDate()+1);next.setHours(0,0,0,0);}
+  else{next.setDate(next.getDate()+(7-next.getDay()));next.setHours(0,0,0,0);}
+  const hrs=Math.floor((next-Date.now())/3600000);
+  document.getElementById('missionRefreshTimer').textContent=`Resets in ${hrs}h`;
+
+  let hasClaimable=false;
+  document.getElementById('missionGrid').innerHTML=defs.map(m=>{
+    const prog=getMissionProgress(m);
+    const done=isClaimed(m);
+    const claimable=isClaimable(m);
+    if(claimable)hasClaimable=true;
+    const pct=Math.min(100,Math.round((prog/m.target)*100));
+    const _onclick=claimable?("claimMission('"+m.id+"','"+missionTabMode+"')"):'';
+    return`<div class="mission-card ${done?'completed':claimable?'claimable':''}" onclick="${_onclick}" style="${claimable?'cursor:pointer':''}">
+      <div class="mission-icon">${m.icon}</div>
+      <div class="mission-name">${m.name}</div>
+      <div class="mission-desc">${m.desc}</div>
+      <div class="mission-prog"><div class="mission-prog-fill" style="width:${done?100:pct}%"></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+        <div class="mission-reward">🪙 ${m.reward.coins} · ⚡ ${m.reward.xp} XP</div>
+        <div style="font-size:11px;font-weight:700;color:${done?'var(--green)':claimable?'var(--coin-dark)':'var(--text3)'}">
+          ${done?'✅ Claimed':claimable?'👆 Claim!':prog+'/'+m.target}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('missionBadge').classList.toggle('hidden',!hasClaimable);
+}
+
+function claimMission(missionId,type){
+  CU=getUser(CU.username);
+  const m=MISSION_DEFS[type].find(x=>x.id===missionId);
+  if(!m||!isClaimable(m))return;
+  const key=(type==='daily'?today():getWeekKey())+'_'+m.id;
+  if(!CU.claimedMissions)CU.claimedMissions=[];
+  CU.claimedMissions.push(key);
+  CU.coins=(CU.coins||0)+m.reward.coins;
+  CU.coinsEarned=(CU.coinsEarned||0)+m.reward.coins;
+  CU.xp=(CU.xp||0)+m.reward.xp;
+  CU.level=calcLv(CU.xp);
+  saveUser(CU);updateSB();renderMissions();
+  animateCoins(m.reward.coins);
+  toast(`🎯 Mission complete! +${m.reward.coins} coins +${m.reward.xp} XP`,'coin');
+}
+
+function updateMissionProgress(type,amount=1){
+  CU=getUser(CU.username);
+  if(!CU.missionProgress)CU.missionProgress={};
+  const t=today();const w=getWeekKey();
+  CU.missionProgress[t+'_'+type]=(CU.missionProgress[t+'_'+type]||0)+amount;
+  CU.missionProgress[w+'_'+type]=(CU.missionProgress[w+'_'+type]||0)+amount;
+  saveUser(CU);
+}
+
+// =====================================================================
+// LOOT CRATES
+// =====================================================================
+const CRATES=[
+  {id:'common',    name:'Common Crate',     icon:'📦',cost:100,  class:'common-crate',    odds:{common:.75,rare:.22,epic:.03,legendary:.00,mythic:.00}},
+  {id:'rare',      name:'Rare Crate',       icon:'🎁',cost:300,  class:'rare-crate',      odds:{common:.30,rare:.50,epic:.18,legendary:.02,mythic:.00}},
+  {id:'epic',      name:'Epic Crate',       icon:'💜',cost:700,  class:'epic-crate',      odds:{common:.10,rare:.30,epic:.45,legendary:.14,mythic:.01}},
+  {id:'legendary', name:'Legendary Crate',  icon:'⭐',cost:1500, class:'legendary-crate', odds:{common:.00,rare:.15,epic:.40,legendary:.40,mythic:.05}},
+  {id:'mythic',    name:'Mythic Crate',     icon:'🌌',cost:3000, class:'mythic-crate',    odds:{common:.00,rare:.00,epic:.15,legendary:.60,mythic:.25}},
+  {id:'brainrot',  name:'Brainrot Crate',   icon:'🗿',cost:800,  class:'brainrot-crate',  odds:{common:.00,rare:.20,epic:.20,legendary:.55,mythic:.05}},
+  {id:'animal',    name:'Animal Crate',     icon:'🐾',cost:250,  class:'animal-crate',    odds:{common:.50,rare:.40,epic:.09,legendary:.01,mythic:.00}},
+  {id:'god',       name:'God Crate',        icon:'⚡',cost:5000, class:'god-crate',       odds:{common:.00,rare:.00,epic:.00,legendary:.30,mythic:.70}},
+  {id:'mystery',   name:'Mystery Crate',    icon:'❓',cost:500,  class:'mystery-crate',   odds:{common:.20,rare:.30,epic:.30,legendary:.18,mythic:.02}},
+  {id:'mini',      name:'Mini Crate',       icon:'📫',cost:50,   class:'common-crate',    odds:{common:.90,rare:.09,epic:.01,legendary:.00,mythic:.00}},
+];
+
+const RARITY_COLORS={common:'#66bb6a',rare:'#42a5f5',epic:'#ba68c8',legendary:'#ffd54f',mythic:'#f06292'};
+const RARITY_LABELS={common:'COMMON',rare:'RARE',epic:'EPIC',legendary:'LEGENDARY',mythic:'MYTHIC ✨'};
+
+function renderCrates(){
+  CU=getUser(CU.username);
+  document.getElementById('crateCoins').textContent=(CU.coins||0).toLocaleString();
+  document.getElementById('crateGrid').innerHTML=CRATES.map(cr=>`
+    <div class="crate-card ${cr.class}" onclick="openCrate('${cr.id}')">
+      <span class="crate-icon">${cr.icon}</span>
+      <div class="crate-name">${cr.name}</div>
+      <div class="crate-cost">🪙 ${cr.cost.toLocaleString()}</div>
+      <div class="crate-odds">${Object.entries(cr.odds).filter(([,v])=>v>0).map(([r,v])=>`${RARITY_LABELS[r].split(' ')[0]} ${Math.round(v*100)}%`).join(' · ')}</div>
+    </div>
+  `).join('');
+}
+
+function openCrate(crateId){
+  CU=getUser(CU.username);
+  const cr=CRATES.find(c=>c.id===crateId);
+  if(!cr)return;
+  if((CU.coins||0)<cr.cost){toast('Not enough coins!','error');return;}
+  CU.coins-=cr.cost;
+
+  // Roll rarity
+  const roll=Math.random();
+  let cum=0,rarity='common';
+  for(const[r,v] of Object.entries(cr.odds)){cum+=v;if(roll<=cum){rarity=r;break;}}
+
+  // Get a character of that rarity not yet owned
+  // Special crates filter by theme
+  const owned=CU.characters||['cat'];
+  const brainrotIds=['npc','gigachad','sigma','ratio','based','vibe','rizz','slay','mewing','skibidi'];
+  const animalIds=['mouse','hamster','rabbit','chick','frog','snail','bug','bee','ladybug','butterfly','fish','turtle','hedgehog','duck','sloth','otter','skunk','rooster','swan','flamingo','fox2','wolf','bear2','koala','panda','tiger2','lion2','elephant2','hippo','rhino','giraffe2','zebra','gorilla','camel','peacock','parrot','bat','scorpion','crab2'];
+  const godIds=['odin','ra','poseidon','hades','thor','loki','anubis','artemis','ares','athena','hermes','isis','shiva','buddha','void','omega','cosmos','time','chaos','eternal','god','crown'];
+  let pool;
+  if(cr.id==='brainrot') pool=CHARS.filter(ch=>brainrotIds.includes(ch.id)&&!owned.includes(ch.id));
+  else if(cr.id==='animal') pool=CHARS.filter(ch=>animalIds.includes(ch.id)&&!owned.includes(ch.id));
+  else if(cr.id==='god') pool=CHARS.filter(ch=>godIds.includes(ch.id)&&!owned.includes(ch.id));
+  else pool=CHARS.filter(c=>c.rarity===rarity&&!owned.includes(c.id));
+  if(!pool.length) pool=CHARS.filter(c=>c.rarity===rarity&&!owned.includes(c.id));
+  let reward;
+  if(pool.length>0){
+    const char=pool[Math.floor(Math.random()*pool.length)];
+    CU.characters=[...owned,char.id];
+    reward={type:'char',char};
+  } else {
+    // Already own all of that rarity — give coins instead
+    const coinReward=rarity==='mythic'?2000:rarity==='legendary'?800:rarity==='epic'?300:rarity==='rare'?150:80;
+    CU.coins=(CU.coins||0)+coinReward;
+    reward={type:'coins',amount:coinReward,rarity};
+  }
+
+  // Update crate mission progress
+  CU.level=calcLv(CU.xp);
+  saveUser(CU);updateSB();
+  updateMissionProgress('crates');
+  renderCrates();
+  showLootAnimation(cr,reward,rarity);
+}
+
+function showLootAnimation(crate,reward,rarity){
+  const overlay=document.getElementById('lootOverlay');
+  const icon=document.getElementById('lootBoxIcon');
+  const revealWrap=document.getElementById('lootRevealWrap');
+  const revealEmoji=document.getElementById('lootRevealEmoji');
+  const revealRarity=document.getElementById('lootRevealRarity');
+  const revealName=document.getElementById('lootRevealName');
+
+  icon.textContent=crate.icon;
+  icon.style.display='block';
+  revealWrap.style.display='none';
+  overlay.classList.add('show');
+  playSound('buy');
+
+  setTimeout(()=>{
+    icon.style.display='none';
+    revealWrap.style.display='block';
+    if(reward.type==='char'){
+      revealEmoji.textContent=reward.char.emoji;
+      revealRarity.textContent=RARITY_LABELS[rarity];
+      revealRarity.style.color=RARITY_COLORS[rarity];
+      revealName.textContent=reward.char.name;
+    } else {
+      revealEmoji.textContent='🪙';
+      revealRarity.textContent='ALREADY OWNED — COINS INSTEAD';
+      revealRarity.style.color=RARITY_COLORS[reward.rarity];
+      revealName.textContent='+'+reward.amount+' Coins';
+    }
+    playSound('levelup');
+  },1200);
+}
+
+function closeLootOverlay(){
+  document.getElementById('lootOverlay').classList.remove('show');
+}
+
+// =====================================================================
+// SPIN WHEEL
+// =====================================================================
+const SPIN_SEGMENTS=[
+  {label:'100 Coins',  emoji:'🪙', reward:{coins:100},  color:'#4361ee'},
+  {label:'50 XP',      emoji:'⚡', reward:{xp:50},      color:'#7b2fff'},
+  {label:'200 Coins',  emoji:'🪙', reward:{coins:200},  color:'#06d6a0'},
+  {label:'Common Crate',emoji:'📦',reward:{crate:'common'},color:'#f5b800'},
+  {label:'500 Coins',  emoji:'💰', reward:{coins:500},  color:'#ff6b6b'},
+  {label:'150 XP',     emoji:'⚡', reward:{xp:150},     color:'#4361ee'},
+  {label:'Rare Crate', emoji:'🎁', reward:{crate:'rare'},color:'#7b2fff'},
+  {label:'1000 Coins', emoji:'💎', reward:{coins:1000}, color:'#e63946'},
+];
+
+function drawWheel(){
+  const canvas=document.getElementById('wheelCanvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const cx=140,cy=140,r=130;
+  const seg=SPIN_SEGMENTS.length;
+  const arc=(2*Math.PI)/seg;
+  ctx.clearRect(0,0,280,280);
+  SPIN_SEGMENTS.forEach((s,i)=>{
+    const start=i*arc-Math.PI/2;
+    const end=start+arc;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();
+    ctx.fillStyle=s.color;ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=2;ctx.stroke();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(start+arc/2);
+    ctx.textAlign='right';ctx.font='bold 13px Space Grotesk,sans-serif';
+    ctx.fillStyle='#fff';ctx.fillText(s.label,r-8,5);
+    ctx.font='16px serif';ctx.fillText(s.emoji,r-8,-12);
+    ctx.restore();
+  });
+  // Center circle
+  ctx.beginPath();ctx.arc(cx,cy,22,0,2*Math.PI);
+  ctx.fillStyle='var(--surface)';ctx.fill();
+  ctx.strokeStyle='var(--border)';ctx.lineWidth=3;ctx.stroke();
+}
+
+let spinning=false;
+
+function doSpin(){
+  CU=getUser(CU.username);
+  const t=today();
+  if(CU.lastSpin===t){
+    const next=new Date();next.setDate(next.getDate()+1);next.setHours(0,0,0,0);
+    const hrs=Math.floor((next-Date.now())/3600000);
+    toast(`Already spun today! Come back in ${hrs}h 🕐`,'info');
+    return;
+  }
+  if(spinning)return;
+  spinning=true;
+  document.getElementById('spinBtn').disabled=true;
+
+  const segIdx=Math.floor(Math.random()*SPIN_SEGMENTS.length);
+  const segAngle=(360/SPIN_SEGMENTS.length);
+  const targetAngle=360*5+(segIdx*segAngle)+(segAngle/2);
+
+  const canvas=document.getElementById('wheelCanvas');
+  let current=0,start=null;
+  const duration=4000;
+
+  function ease(t){return t<.5?4*t*t*t:(t-1)*(2*t-2)*(2*t-2)+1;}
+
+  function animate(ts){
+    if(!start)start=ts;
+    const elapsed=ts-start;
+    const progress=Math.min(elapsed/duration,1);
+    current=targetAngle*ease(progress);
+
+    const ctx=canvas.getContext('2d');
+    ctx.save();
+    ctx.translate(140,140);
+    ctx.rotate((current*Math.PI)/180);
+    ctx.translate(-140,-140);
+    drawWheelRotated(ctx,current);
+    ctx.restore();
+
+    if(progress<1){requestAnimationFrame(animate);}
+    else{
+      spinning=false;
+      const seg=SPIN_SEGMENTS[segIdx];
+      CU.lastSpin=t;
+      if(seg.reward.coins){CU.coins=(CU.coins||0)+seg.reward.coins;CU.coinsEarned=(CU.coinsEarned||0)+seg.reward.coins;}
+      if(seg.reward.xp){CU.xp=(CU.xp||0)+seg.reward.xp;CU.level=calcLv(CU.xp);}
+      if(seg.reward.crate){
+        // Give a free crate open
+        const cr=CRATES.find(c=>c.id===seg.reward.crate);
+        CU.coins=(CU.coins||0)+cr.cost; // Add crate value as coins
+      }
+      saveUser(CU);updateSB();
+      document.getElementById('spinResult').innerHTML=`<span style="font-size:28px">${seg.emoji}</span> <strong>${seg.label}</strong>! 🎉`;
+      document.getElementById('spinStatus').textContent='Come back tomorrow for another spin!';
+      document.getElementById('spinBtn').disabled=false;
+      animateCoins(seg.reward.coins||0);
+      toast(`🎡 You won: ${seg.label}!`,'coin');
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+function drawWheelRotated(ctx,angle){
+  // Redraw wheel at rotated position
+  const cx=140,cy=140,r=130;
+  const seg=SPIN_SEGMENTS.length;
+  const arc=(2*Math.PI)/seg;
+  const offset=(angle*Math.PI)/180-Math.PI/2;
+  ctx.clearRect(0,0,280,280);
+  SPIN_SEGMENTS.forEach((s,i)=>{
+    const start=offset+i*arc;const end=start+arc;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();
+    ctx.fillStyle=s.color;ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=2;ctx.stroke();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(start+arc/2);
+    ctx.textAlign='right';ctx.font='bold 13px Space Grotesk,sans-serif';
+    ctx.fillStyle='#fff';ctx.fillText(s.label,r-8,5);
+    ctx.font='16px serif';ctx.fillText(s.emoji,r-8,-12);
+    ctx.restore();
+  });
+  ctx.beginPath();ctx.arc(cx,cy,22,0,2*Math.PI);
+  ctx.fillStyle='#fff';ctx.fill();
+  ctx.strokeStyle='#ccc';ctx.lineWidth=3;ctx.stroke();
+}
+
+function renderSpin(){
+  CU=getUser(CU.username);
+  const t=today();
+  const done=CU.lastSpin===t;
+  const status=document.getElementById('spinStatus');
+  if(done){
+    const next=new Date();next.setDate(next.getDate()+1);next.setHours(0,0,0,0);
+    const hrs=Math.floor((next-Date.now())/3600000);
+    status.textContent=`Already spun today! Come back in ${hrs}h`;
+    document.getElementById('spinBtn').disabled=true;
+  } else {
+    status.textContent='Free spin available! 🎉';
+    document.getElementById('spinBtn').disabled=false;
+  }
+  setTimeout(drawWheel,50);
+}
+
+// =====================================================================
+// STATS PAGE
+// =====================================================================
+function renderStats(){
+  CU=getUser(CU.username);
+  const acc=CU.answered>0?Math.round((CU.correct/CU.answered)*100):0;
+  const lv=calcLv(CU.xp);
+  const rank=getRank(CU.rankPoints||0);
+
+  function statRow(icon,label,val,color){
+    return '<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border)">'
+      +'<div style="font-size:13px;color:var(--text2)">'+icon+' '+label+'</div>'
+      +'<div style="font-weight:800;font-size:14px;color:'+color+'">'+val+'</div></div>';
+  }
+
+  document.getElementById('statsOverview').innerHTML=
+    '<h3 style="font-size:16px;font-weight:800;margin-bottom:16px">📊 Overview</h3>'
+    +statRow('⚡','Total XP',CU.xp,'var(--primary)')
+    +statRow('🪙','Total Coins Earned',(CU.coinsEarned||0).toLocaleString(),'var(--coin-dark)')
+    +statRow('⭐','Level',lv,'var(--secondary)')
+    +statRow(rank.icon,'Rank',rank.name,rank.color);
+
+  document.getElementById('statsBest').innerHTML=
+    '<h3 style="font-size:16px;font-weight:800;margin-bottom:16px">🏆 Personal Bests</h3>'
+    +statRow('🔥','Best Streak',(CU.streak||0)+' days','var(--text)')
+    +statRow('⚡','Best Combo',(CU.maxCombo||0)+'x','var(--text)')
+    +statRow('⭐','Perfect Scores',CU.perfectScores||0,'var(--text)')
+    +statRow('📅','Daily Challenges',CU.dailiesCompleted||0,'var(--text)')
+    +statRow('⚔️','Ranked Matches',CU.rankedPlayed||0,'var(--text)')
+    +statRow('📦','Crates Opened',CU.cratesOpened||0,'var(--text)');
+
+  function barRow(label,val,unit,bg,max){
+    const pct=Math.round((Math.min(val,max)/max)*100);
+    return '<div class="stat-bar-wrap">'
+      +'<div class="stat-bar-label"><span>'+label+'</span><span>'+val+unit+(max?'/'+max:'')+'</span></div>'
+      +'<div class="stat-bar-track"><div class="stat-bar-fill" style="width:'+pct+'%;background:'+bg+'"></div></div>'
+      +'</div>';
+  }
+
+  document.getElementById('statsBreakdown').innerHTML=
+    '<h3 style="font-size:16px;font-weight:800;margin-bottom:16px">📈 Progress</h3>'
+    +barRow('Accuracy',acc,'%','var(--green)',100)
+    +barRow('Questions Answered',Math.min(CU.answered,1000),'','linear-gradient(90deg,var(--primary),var(--secondary))',1000)
+    +barRow('Quizzes Completed',Math.min(CU.quizzes||0,100),'','linear-gradient(90deg,#7b2fff,#e91e63)',100)
+    +barRow('Characters Owned',Math.min((CU.characters||['cat']).length,CHARS.length),'','linear-gradient(90deg,var(--coin),#ff9500)',CHARS.length);
+}
+
+// =====================================================================
+// PRESTIGE SYSTEM
+// =====================================================================
+const MAX_LEVEL=50;
+
+function canPrestige(){return calcLv(CU.xp)>=MAX_LEVEL;}
+
+function doPrestige(){
+  if(!canPrestige()){toast('Reach Level '+MAX_LEVEL+' to prestige!','error');return;}
+  if(!confirm('Prestige: reset to Level 1 but gain a Prestige badge and 5000 coins?'))return;
+  CU=getUser(CU.username);
+  CU.prestige=(CU.prestige||0)+1;
+  CU.xp=0;CU.level=1;
+  CU.coins=(CU.coins||0)+5000;
+  CU.coinsEarned=(CU.coinsEarned||0)+5000;
+  saveUser(CU);updateSB();
+  toast('🌟 Prestige '+CU.prestige+'! You gained 5000 coins!','achievement');
+}
+
+// =====================================================================
+// COIN ANIMATION
+// =====================================================================
+function animateCoins(amount){
+  if(!amount||amount<=0)return;
+  const count=Math.min(Math.ceil(amount/50),8);
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.className='coin-fly';
+      el.textContent='🪙';
+      el.style.left=(30+Math.random()*40)+'%';
+      el.style.top=(40+Math.random()*20)+'%';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),1000);
+    },i*80);
+  }
+}
+
+// =====================================================================
+// CRITICAL ANSWER SYSTEM
+// =====================================================================
+function rollCritical(){
+  const ability=getAbility(CU.selectedChar||'cat');
+  const baseCrit=0.08;
+  const boost=ability?.critBoost||0;
+  return Math.random()<(baseCrit+boost);
+}
+
+function showCritical(){
+  const ov=document.getElementById('criticalOverlay');
+  if(!ov)return;
+  ov.classList.remove('hidden');
+  setTimeout(()=>ov.classList.add('hidden'),900);
+}
+
+// =====================================================================
+// DARK MODE
+// =====================================================================
+function toggleDarkMode(){
+  document.body.classList.toggle('dark');
+  const isDark=document.body.classList.contains('dark');
+  localStorage.setItem('eq_dark',isDark?'1':'0');
+  toast(isDark?'🌙 Dark mode on':'☀️ Light mode on','info');
+}
+
+function applyDarkMode(){
+  if(localStorage.getItem('eq_dark')==='1')document.body.classList.add('dark');
+}
+
+// =====================================================================
+// ROTATING SHOP (daily featured items)
+// =====================================================================
+function getDailyShopItems(){
+  const seed=Math.floor(Date.now()/86400000);
+  const rng=(n)=>{let s=seed+n;s=Math.sin(s)*10000;return s-Math.floor(s);};
+  const available=CHARS.filter(c=>c.cost>0&&c.rarity!=='mythic');
+  const idx1=Math.floor(rng(1)*available.length);
+  const idx2=Math.floor(rng(2)*available.length);
+  const idx3=Math.floor(rng(3)*available.length);
+  return [
+    {...available[idx1],discountedCost:Math.round(available[idx1].cost*.7)},
+    {...available[idx2%available.length],discountedCost:Math.round(available[idx2%available.length].cost*.6)},
+    {...available[idx3%available.length],discountedCost:Math.round(available[idx3%available.length].cost*.5)},
+  ];
 }
 
 function showQ(){
@@ -1395,9 +2650,13 @@ function ansQ(chosen){
     QS++;QCombo++;if(QCombo>QMaxC)QMaxC=QCombo;updateComboUI();
     const m=getMult(),base=10+(tl>=10?5:0),earn=Math.round(base*m);QC+=earn;
     document.getElementById('qCoins').textContent=QC;
+    // Critical hit check
+    const isCrit=rollCritical();
+    if(isCrit){earn=earn*2;QC+=earn-Math.round((10+(tl>=10?5:0))*getMult());showCritical();}
+    document.getElementById('qCoins').textContent=QC;
     fb.className='quiz-feedback correct show';
-    fb.innerHTML=`✅ Correct! +${earn} 🪙${m>1?` (${m}x combo!)`:''}  ${q.explanation||''}`;
-    flash(`+${earn} 🪙`,'#f5b800');
+    fb.innerHTML=`${isCrit?'⚡ CRITICAL! ':''}✅ Correct! +${earn} 🪙${m>1?` (${m}x combo!)`:''}  ${q.explanation||''}`;
+    flash(`+${earn}${isCrit?' CRIT!':''} 🪙`,'#f5b800');
     playSound('correct');
   } else {
     QCombo=0;updateComboUI();
@@ -1414,8 +2673,17 @@ function endQuiz(){
   document.getElementById('playQuiz').classList.add('hidden');
   document.getElementById('playResult').classList.remove('hidden');
   const pct=QS/QD.length,prevLv=calcLv(CU.xp);
-  const mult=streakMult(),baseXP=Math.round(QS*15+(pct>=.8?50:pct>=.5?20:0)),xpE=Math.round(baseXP*mult);
-  const coinsE=QC+(pct>=.8?20:pct>=.5?10:0);
+  const mult=streakMult();
+
+  // Apply character ability bonuses
+  const ability=getAbility(CU.selectedChar||'cat');
+  let baseXP=Math.round(QS*15+(pct>=.8?50:pct>=.5?20:0));
+  let baseCoins=QC+(pct>=.8?20:pct>=.5?10:0);
+  if(ability?.apply)baseXP=ability.apply(baseXP);
+  if(ability?.applyCoins)baseCoins=ability.applyCoins(baseCoins);
+
+  const xpE=Math.round(baseXP*mult);
+  const coinsE=baseCoins;
   const em=pct>=.9?'🎉':pct>=.7?'🌟':pct>=.5?'👍':'😅';
   document.getElementById('rEmoji').textContent=em;
   document.getElementById('rScore').textContent=`${QS}/${QD.length}`;
@@ -1424,22 +2692,63 @@ function endQuiz(){
   document.getElementById('rCoins').textContent=coinsE;
   const rb=document.getElementById('rBonus');rb.classList.toggle('hidden',mult<=1);
   if(mult>1)rb.textContent=`🔥 ${Math.round((mult-1)*100)}% Streak Bonus!`;
+
+  // Show ability bonus if active
+  if(ability?.apply||ability?.applyCoins){
+    const bonusEl=document.getElementById('rBonus');
+    bonusEl.classList.remove('hidden');
+    bonusEl.textContent=(ability.apply?`${ability.name} XP boost!`:'')+(ability.applyCoins?` ${ability.name} coin boost!`:'');
+  }
+
   CU=getUser(CU.username);
   CU.xp=(CU.xp||0)+xpE;CU.coins=(CU.coins||0)+coinsE;CU.coinsEarned=(CU.coinsEarned||0)+coinsE;
   CU.answered=(CU.answered||0)+QD.length;CU.correct=(CU.correct||0)+QS;CU.quizzes=(CU.quizzes||0)+1;
   if(QS===QD.length)CU.perfectScores=(CU.perfectScores||0)+1;
   if(QMaxC>(CU.maxCombo||0))CU.maxCombo=QMaxC;
-  // Deduct used power-ups from saved inventory
   POWERUPS.forEach(pu=>{const used=(CU.powerups?.[pu.id]||0)-(QPU[pu.id]||0);if(used>0)CU.powerups[pu.id]=Math.max(0,(CU.powerups?.[pu.id]||0)-used);});
   CU.level=calcLv(CU.xp);
+
   if(QIsDaily){
     const db=getDB();if(!db.dailyScores)db.dailyScores={};if(!db.dailyScores[today()])db.dailyScores[today()]={};
     db.dailyScores[today()][CU.username]={score:QS,xp:xpE,display:CU.display,char:CU.selectedChar,color:CU.nameColor};
     CU.dailiesCompleted=(CU.dailiesCompleted||0)+1;db.users[CU.username]=CU;saveDB(db);
   } else {saveUser(CU);}
+
+  // Update mission progress
+  updateMissionProgress('quizzes');
+  updateMissionProgress('correct',QS);
+  if(QS===QD.length)updateMissionProgress('perfect');
+  if(QIsDaily)updateMissionProgress('daily');
+  if(QMaxC>=5)updateMissionProgress('maxcombo',QMaxC);
+
+  // Handle ranked result
+  const rankedOpp=sessionStorage.getItem('rankedOpponent');
+  if(rankedOpp){
+    const opp=JSON.parse(rankedOpp);sessionStorage.removeItem('rankedOpponent');
+    const won=QS>opp.aiScore;
+    const rp=won?opp.rp:-opp.rp;
+    CU.rankPoints=Math.max(0,(CU.rankPoints||0)+rp);
+    CU.rankedPlayed=(CU.rankedPlayed||0)+1;
+    if(won){CU.coins=(CU.coins||0)+opp.reward;CU.coinsEarned=(CU.coinsEarned||0)+opp.reward;}
+    updateMissionProgress('ranked');
+    saveUser(CU);
+    const resultCard=document.getElementById('rankedResultCard');
+    if(resultCard){
+      resultCard.classList.remove('hidden');
+      resultCard.innerHTML=`<div style="text-align:center;padding:16px">
+        <div style="font-size:32px;margin-bottom:8px">${won?'🏆':'😔'}</div>
+        <div style="font-size:20px;font-weight:900">${won?'You Won!':'You Lost...'}</div>
+        <div style="color:var(--text3);margin-top:4px">You: ${QS}/10 vs ${opp.name}: ${opp.aiScore}/10</div>
+        <div style="margin-top:8px;font-weight:800;color:${won?'var(--green)':'var(--accent)'}">${won?'+'+opp.rp:opp.rp} RP &nbsp; ${won?'+'+opp.reward+' 🪙':''}</div>
+      </div>`;
+    }
+  }
+
   const newA=checkAchievements(true);
   document.getElementById('rAchUnlocked').innerHTML=newA.length?`<div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center">${newA.map(a=>`<div style="background:#f5eeff;border:1.5px solid #7b2fff;border-radius:9px;padding:5px 11px;font-size:12px;font-weight:700;color:#7b2fff">${a.icon} ${a.name}</div>`).join('')}</div>`:'';
-  updateSB();toast(`+${xpE} XP  +${coinsE} 🪙`,'success');
+  updateSB();
+  animateCoins(coinsE);
+  toast(`+${xpE} XP  +${coinsE} 🪙`,'success');
   const newLv=calcLv(CU.xp);if(newLv>prevLv)setTimeout(()=>showLvlUp(newLv),1200);
 }
 
@@ -1572,6 +2881,20 @@ function renderShop(rarity){
   document.getElementById('shopCoins').textContent=(CU.coins||0).toLocaleString();
   const owned=CU.characters||['cat'];
   const list=SF==='all'?CHARS:CHARS.filter(c=>c.rarity===SF);
+  // Show daily featured
+  const featured=getDailyShopItems();
+  const featuredWrap=document.getElementById('featuredCharsWrap');
+  if(featuredWrap){
+    featuredWrap.innerHTML=featured.map(fc=>{
+      const isOwned=(CU.characters||['cat']).includes(fc.id);
+      const clickFn=isOwned?'':('buyCharDiscounted(\'' + fc.id + '\',' + fc.discountedCost + ')');
+      return'<div onclick="'+clickFn+'" style="background:rgba(255,255,255,.1);border-radius:10px;padding:8px 12px;cursor:'+(isOwned?'default':'pointer')+';display:flex;align-items:center;gap:8px">'
+        +'<span style="font-size:22px">'+fc.emoji+'</span>'
+        +'<div><div style="font-size:12px;font-weight:700">'+fc.name+'</div>'
+        +'<div style="font-size:10px;color:'+(isOwned?'#06d6a0':'#ffd166')+'">'+(isOwned?'Owned ✓':'🪙 '+fc.discountedCost+' <s style="opacity:.6">'+fc.cost+'</s>')+'</div></div>'
+        +'</div>';
+    }).join('');
+  }
   document.getElementById('shopGrid').innerHTML=list.map(c=>{
     const isOwned=owned.includes(c.id),canAfford=(CU.coins||0)>=c.cost;
     const artBg=`linear-gradient(135deg,${c.bg},#fff)`;
@@ -1594,6 +2917,17 @@ function buyChar(id){
   if(!confirm(`Buy ${c.emoji} ${c.name} for 🪙 ${c.cost.toLocaleString()}?`))return;
   CU.coins-=c.cost;CU.characters=[...owned,id];saveUser(CU);updateSB();checkAchievements(true);renderShop(SF);
   playSound('buy');toast(`🎉 ${c.emoji} ${c.name} unlocked!`,'coin');
+}
+
+function buyCharDiscounted(id,discountedCost){
+  CU=getUser(CU.username);const owned=CU.characters||['cat'];
+  if(owned.includes(id)){toast('Already owned!','info');return;}
+  const c=CHARS.find(ch=>ch.id===id);
+  if((CU.coins||0)<discountedCost){toast(`Need ${(discountedCost-(CU.coins||0)).toLocaleString()} more coins!`,'error');return;}
+  if(!confirm(`Buy ${c.emoji} ${c.name} for 🪙 ${discountedCost.toLocaleString()} (${Math.round((1-discountedCost/c.cost)*100)}% OFF)?`))return;
+  CU.coins-=discountedCost;CU.characters=[...owned,id];
+  saveUser(CU);updateSB();checkAchievements(true);renderShop(SF);
+  playSound('buy');toast(`🎉 ${c.emoji} ${c.name} unlocked at discount!`,'coin');
 }
 
 function renderBannerShop(){
@@ -1796,11 +3130,13 @@ function toast(msg,type='info'){
 // BOOT
 // =====================================================================
 (function init(){
+  applyDarkMode();
   const s=sessionStorage.getItem('eq_s');
   if(s){const u=getUser(s);if(u){CU=u;launch();return;}}
   document.getElementById('loginPage').style.display='flex';
   document.getElementById('mainApp').style.display='none';
 })();
+
 </script>
 </body>
 </html>
