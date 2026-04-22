@@ -1185,20 +1185,157 @@ function usePowerup(id){
 }
 
 async function fetchQs(sub){
-  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-    model:'claude-sonnet-4-20250514',max_tokens:1000,
-    system:'You are a fun trivia quiz generator. Return ONLY a valid JSON array, no markdown, no extra text.',
-    messages:[{role:'user',content:`Generate 10 fun trivia questions about "${sub}". Return ONLY a JSON array:
-[{"q":"question","options":["A","B","C","D"],"correct":0,"explanation":"brief explanation"}]
-correct is 0-based index. Make them fun, engaging, not too hard.`}]
-  })});
-  if(!r.ok)throw new Error('API');
-  const d=await r.json();
-  if(!d.content?.[0]?.text)throw new Error('empty');
-  let txt=d.content[0].text.trim().replace(/^```json\s*/,'').replace(/^```\s*/,'').replace(/\s*```$/,'').trim();
-  let parsed;try{parsed=JSON.parse(txt);}catch{throw new Error('bad json');}
-  if(!Array.isArray(parsed)||!parsed.length)throw new Error('no qs');
-  return parsed.map(q=>({q:String(q.q||'?'),options:Array.isArray(q.options)&&q.options.length===4?q.options:['A','B','C','D'],correct:Number.isInteger(q.correct)&&q.correct>=0&&q.correct<=3?q.correct:0,explanation:String(q.explanation||'')}));
+  // Try AI first with browser-access header
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'anthropic-dangerous-direct-browser-access':'true'
+      },
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:1000,
+        system:'You are a fun trivia quiz generator. Return ONLY a valid JSON array, no markdown, no extra text whatsoever.',
+        messages:[{role:'user',content:'Generate 10 fun trivia questions about "'+sub+'". Return ONLY a JSON array:\n[{"q":"question","options":["A","B","C","D"],"correct":0,"explanation":"brief explanation"}]\ncorrect is the 0-based index of the correct answer.'}]
+      })
+    });
+    if(r.ok){
+      const d=await r.json();
+      if(d.content?.[0]?.text){
+        let txt=d.content[0].text.trim().replace(/^```json\s*/,'').replace(/^```\s*/,'').replace(/\s*```$/,'').trim();
+        let parsed;
+        try{parsed=JSON.parse(txt);}catch(e){parsed=null;}
+        if(Array.isArray(parsed)&&parsed.length>=5){
+          return parsed.slice(0,10).map(q=>({
+            q:String(q.q||'?'),
+            options:Array.isArray(q.options)&&q.options.length===4?q.options:['A','B','C','D'],
+            correct:Number.isInteger(q.correct)&&q.correct>=0&&q.correct<=3?q.correct:0,
+            explanation:String(q.explanation||'')
+          }));
+        }
+      }
+    }
+  }catch(e){console.warn('AI unavailable, using built-in questions:',e.message);}
+  // Always fall back to built-in question bank
+  return getFallbackQs(sub);
+}
+
+function getFallbackQs(sub){
+  const s=sub.toLowerCase();
+  const banks={
+    movies:[
+      {q:'Who directed the 1997 film Titanic?',options:['Steven Spielberg','James Cameron','Christopher Nolan','Ridley Scott'],correct:1,explanation:'James Cameron directed Titanic.'},
+      {q:'Which film features the quote "You talking to me?"',options:['The Godfather','Scarface','Taxi Driver','Goodfellas'],correct:2,explanation:'Robert De Niro says this in Taxi Driver (1976).'},
+      {q:'Which actor played Iron Man in the MCU?',options:['Chris Evans','Mark Ruffalo','Robert Downey Jr.','Chris Hemsworth'],correct:2,explanation:'Robert Downey Jr. played Tony Stark / Iron Man.'},
+      {q:'What was the first Pixar feature film?',options:["A Bug's Life",'Toy Story','Finding Nemo','Monsters Inc'],correct:1,explanation:'Toy Story (1995) was Pixar\'s first feature film.'},
+      {q:'Who directed Inception (2010)?',options:['Ridley Scott','Christopher Nolan','Denis Villeneuve','David Fincher'],correct:1,explanation:'Christopher Nolan directed Inception.'},
+      {q:'What colour pill does Neo take in The Matrix?',options:['Blue','Green','Red','Yellow'],correct:2,explanation:'Neo takes the red pill to learn the truth.'},
+      {q:'In which film does a character say "I\'ll be back"?',options:['RoboCop','The Terminator','Predator','Total Recall'],correct:1,explanation:'Arnold Schwarzenegger says this in The Terminator (1984).'},
+      {q:'Which movie won the first ever Best Picture Oscar?',options:['Wings','Sunrise','The Jazz Singer','Chang'],correct:0,explanation:'Wings (1927) won the first Best Picture Oscar.'},
+      {q:'What is the highest grossing film ever?',options:['Titanic','Avatar','Avengers: Endgame','Avatar: The Way of Water'],correct:2,explanation:'Avengers: Endgame grossed over $2.79 billion.'},
+      {q:'Which studio produced the Lion King (1994)?',options:['Pixar','DreamWorks','Disney','Universal'],correct:2,explanation:'The Lion King was produced by Walt Disney Animation.'},
+    ],
+    games:[
+      {q:'What is the best-selling video game of all time?',options:['Minecraft','Tetris','GTA V','Wii Sports'],correct:0,explanation:'Minecraft has sold over 238 million copies worldwide.'},
+      {q:'What is the name of the princess in Super Mario Bros?',options:['Zelda','Peach','Daisy','Rosalina'],correct:1,explanation:'Princess Peach is the princess Mario rescues.'},
+      {q:'Which game features the character Master Chief?',options:['Gears of War','Halo','Call of Duty','Destiny'],correct:1,explanation:'Master Chief is the protagonist of the Halo series.'},
+      {q:'What year was Fortnite Battle Royale released?',options:['2015','2016','2017','2018'],correct:2,explanation:'Fortnite Battle Royale launched in September 2017.'},
+      {q:'What are the ghosts in Pac-Man called?',options:['Spooky Pinky Creepy Clyde','Blinky Pinky Inky Clyde','Red Pink Blue Orange','Chase Ambush Scatter Run'],correct:1,explanation:'The ghosts are Blinky, Pinky, Inky, and Clyde.'},
+      {q:'In Among Us what are the two teams?',options:['Aliens and Humans','Crewmates and Impostors','Players and Killers','Good and Evil'],correct:1,explanation:'Players are either Crewmates or Impostors.'},
+      {q:'What company makes the PlayStation?',options:['Microsoft','Nintendo','Sony','Sega'],correct:2,explanation:'Sony makes the PlayStation consoles.'},
+      {q:'In Minecraft what is the strongest material?',options:['Gold','Iron','Diamond','Netherite'],correct:3,explanation:'Netherite is the strongest material in Minecraft.'},
+      {q:'Which game has the tagline "Gotta catch them all"?',options:['Digimon','Monster Hunter','Pokemon','Yo-kai Watch'],correct:2,explanation:'Pokemon\'s famous tagline is Gotta catch \'em all.'},
+      {q:'What is the main currency in The Legend of Zelda?',options:['Gold','Coins','Rupees','Gems'],correct:2,explanation:'Rupees are the currency in Zelda games.'},
+    ],
+    sports:[
+      {q:'How many players are on a standard soccer team?',options:['9','10','11','12'],correct:2,explanation:'A football/soccer team has 11 players on the pitch.'},
+      {q:'Which country has won the most FIFA World Cups?',options:['Germany','Argentina','Brazil','Italy'],correct:2,explanation:'Brazil has won the World Cup 5 times.'},
+      {q:'In tennis what is the term for zero points?',options:['Zero','Nil','Love','Nought'],correct:2,explanation:'In tennis zero points is called love.'},
+      {q:'How many rings are on the Olympic flag?',options:['4','5','6','7'],correct:1,explanation:'The Olympic flag has 5 interlocking rings.'},
+      {q:'In basketball how many points is a shot beyond the arc?',options:['1','2','3','4'],correct:2,explanation:'A shot beyond the arc is worth 3 points.'},
+      {q:'Which sport uses a shuttlecock?',options:['Squash','Badminton','Tennis','Racquetball'],correct:1,explanation:'Badminton uses a shuttlecock.'},
+      {q:'How long is a marathon in kilometres?',options:['40km','41km','42.195km','45km'],correct:2,explanation:'A marathon is 42.195 kilometres long.'},
+      {q:'In cricket how many balls are in an over?',options:['4','5','6','8'],correct:2,explanation:'An over consists of 6 balls.'},
+      {q:'How many holes are on a standard golf course?',options:['9','12','18','21'],correct:2,explanation:'A standard golf course has 18 holes.'},
+      {q:'What sport is played at Wimbledon?',options:['Squash','Badminton','Tennis','Racquetball'],correct:2,explanation:'Wimbledon is the most famous tennis Grand Slam.'},
+    ],
+    animals:[
+      {q:'What is the largest animal on Earth?',options:['African Elephant','Blue Whale','Colossal Squid','Giraffe'],correct:1,explanation:'The blue whale is the largest animal on Earth.'},
+      {q:'How many hearts does an octopus have?',options:['1','2','3','4'],correct:2,explanation:'An octopus has 3 hearts.'},
+      {q:'What is a group of lions called?',options:['Pack','Herd','Pride','Flock'],correct:2,explanation:'A group of lions is called a pride.'},
+      {q:'How many legs does a spider have?',options:['6','8','10','12'],correct:1,explanation:'Spiders have 8 legs.'},
+      {q:'What is the fastest land animal?',options:['Lion','Cheetah','Greyhound','Pronghorn'],correct:1,explanation:'The cheetah can reach speeds up to 120 km/h.'},
+      {q:'What is a baby kangaroo called?',options:['Cub','Kitten','Joey','Pup'],correct:2,explanation:'A baby kangaroo is called a joey.'},
+      {q:'Which is the only mammal capable of true flight?',options:['Flying Squirrel','Sugar Glider','Bat','Colugo'],correct:2,explanation:'Bats are the only flying mammals.'},
+      {q:'What animal has the longest neck?',options:['Camel','Giraffe','Ostrich','Llama'],correct:1,explanation:'Giraffes have the longest necks of any living animal.'},
+      {q:'How many legs does an insect have?',options:['4','6','8','10'],correct:1,explanation:'All insects have 6 legs.'},
+      {q:'What is the largest land animal?',options:['Hippo','White Rhino','African Elephant','Giraffe'],correct:2,explanation:'The African elephant is the largest land animal.'},
+    ],
+    music:[
+      {q:'How many strings does a standard guitar have?',options:['4','5','6','7'],correct:2,explanation:'A standard guitar has 6 strings.'},
+      {q:'Which band performed Bohemian Rhapsody?',options:['The Beatles','Led Zeppelin','Queen','The Rolling Stones'],correct:2,explanation:'Bohemian Rhapsody was by Queen in 1975.'},
+      {q:'What is the best-selling album of all time?',options:['Thriller','Back in Black','The Dark Side of the Moon','Hotel California'],correct:0,explanation:"Michael Jackson's Thriller has sold over 66 million copies."},
+      {q:'How many keys does a standard piano have?',options:['76','82','88','92'],correct:2,explanation:'A standard piano has 88 keys.'},
+      {q:'Which country does ABBA come from?',options:['Norway','Denmark','Finland','Sweden'],correct:3,explanation:'ABBA is a Swedish pop group.'},
+      {q:'What does BPM stand for in music?',options:['Bass Per Measure','Beats Per Minute','Bars Per Movement','Beat Pattern Method'],correct:1,explanation:'BPM stands for Beats Per Minute.'},
+      {q:'Who is the King of Rock and Roll?',options:['Chuck Berry','Little Richard','Elvis Presley','Jerry Lee Lewis'],correct:2,explanation:'Elvis Presley is known as the King of Rock and Roll.'},
+      {q:'What is the lowest male singing voice?',options:['Baritone','Bass','Tenor','Bass-baritone'],correct:1,explanation:'Bass is the lowest male singing voice.'},
+      {q:'What year did The Beatles break up?',options:['1968','1969','1970','1971'],correct:2,explanation:'The Beatles officially broke up in 1970.'},
+      {q:'Which singer is known as the Queen of Pop?',options:['Whitney Houston','Mariah Carey','Madonna','Beyonce'],correct:2,explanation:'Madonna is widely known as the Queen of Pop.'},
+    ],
+    food:[
+      {q:'What is the main ingredient in guacamole?',options:['Tomato','Avocado','Lime','Onion'],correct:1,explanation:'Avocado is the main ingredient in guacamole.'},
+      {q:'Which country is sushi originally from?',options:['China','Korea','Japan','Thailand'],correct:2,explanation:'Sushi originated in Japan.'},
+      {q:'What type of pastry is a croissant made from?',options:['Shortcrust','Choux','Puff','Filo'],correct:2,explanation:'Croissants are made from puff/laminated pastry.'},
+      {q:'Which nut is used to make marzipan?',options:['Walnut','Cashew','Almond','Hazelnut'],correct:2,explanation:'Marzipan is made from ground almonds.'},
+      {q:'What is the most consumed beverage after water?',options:['Coffee','Beer','Tea','Orange Juice'],correct:2,explanation:'Tea is the second most consumed beverage.'},
+      {q:'What fruit is wine made from?',options:['Apple','Grape','Plum','Berry'],correct:1,explanation:'Wine is made from fermented grapes.'},
+      {q:'What country invented pizza?',options:['USA','France','Italy','Greece'],correct:2,explanation:'Pizza was invented in Naples, Italy.'},
+      {q:'What gives bread its fluffy texture?',options:['Salt','Sugar','Yeast','Flour'],correct:2,explanation:'Yeast produces CO2 that makes bread rise.'},
+      {q:'What is tofu made from?',options:['Almonds','Coconut','Soy beans','Chickpeas'],correct:2,explanation:'Tofu is made from curdled soy milk.'},
+      {q:'What is the spiciest chilli pepper in the world?',options:['Habanero','Carolina Reaper','Ghost Pepper','Scorpion'],correct:1,explanation:'The Carolina Reaper is currently the hottest chilli.'},
+    ],
+    science:[
+      {q:'What is the chemical symbol for gold?',options:['Go','Gd','Au','Ag'],correct:2,explanation:"Gold's symbol Au comes from the Latin aurum."},
+      {q:'How many planets are in our solar system?',options:['7','8','9','10'],correct:1,explanation:'There are 8 planets since Pluto was reclassified in 2006.'},
+      {q:'What is the most abundant gas in Earth\'s atmosphere?',options:['Oxygen','Carbon Dioxide','Argon','Nitrogen'],correct:3,explanation:'Nitrogen makes up about 78% of Earth\'s atmosphere.'},
+      {q:'What is the powerhouse of the cell?',options:['Nucleus','Ribosome','Mitochondria','Golgi Apparatus'],correct:2,explanation:'The mitochondria produce energy (ATP) for the cell.'},
+      {q:'What planet is known as the Red Planet?',options:['Jupiter','Venus','Mars','Saturn'],correct:2,explanation:'Mars appears red due to iron oxide on its surface.'},
+      {q:'What is the hardest natural substance?',options:['Quartz','Titanium','Diamond','Graphene'],correct:2,explanation:'Diamond is the hardest naturally occurring substance.'},
+      {q:'How many bones are in the adult human body?',options:['186','206','226','246'],correct:1,explanation:'The adult human body has 206 bones.'},
+      {q:'What is the atomic number of carbon?',options:['4','6','8','12'],correct:1,explanation:'Carbon has 6 protons so its atomic number is 6.'},
+      {q:'What force keeps planets orbiting the sun?',options:['Magnetism','Electrostatic Force','Gravity','Nuclear Force'],correct:2,explanation:'Gravity keeps planets in orbit.'},
+      {q:'What is H2O commonly known as?',options:['Oxygen','Hydrogen','Water','Salt'],correct:2,explanation:'H2O is the chemical formula for water.'},
+    ],
+    internet:[
+      {q:'What does HTTP stand for?',options:['HyperText Transfer Protocol','High Tech Transfer Process','HyperText Transmission Program','Home Transfer Text Protocol'],correct:0,explanation:'HTTP stands for HyperText Transfer Protocol.'},
+      {q:'What year was YouTube founded?',options:['2003','2004','2005','2006'],correct:2,explanation:'YouTube was founded in February 2005.'},
+      {q:'What does GIF stand for?',options:['Graphics Interchange Format','Global Image File','General Image Format','Graphics Information File'],correct:0,explanation:'GIF stands for Graphics Interchange Format.'},
+      {q:'Which company owns Instagram?',options:['Google','Twitter/X','Meta','Snapchat'],correct:2,explanation:'Meta (formerly Facebook) acquired Instagram in 2012.'},
+      {q:'What does URL stand for?',options:['Uniform Resource Locator','Universal Reference Link','Unique Resource Location','Unified Resource Listing'],correct:0,explanation:'URL stands for Uniform Resource Locator.'},
+      {q:'Which company makes Chrome browser?',options:['Microsoft','Apple','Mozilla','Google'],correct:3,explanation:'Google Chrome is made by Google.'},
+      {q:'What is the most visited website in the world?',options:['YouTube','Facebook','Google','Amazon'],correct:2,explanation:'Google.com is the most visited website globally.'},
+      {q:'What year was Twitter (now X) founded?',options:['2004','2005','2006','2007'],correct:2,explanation:'Twitter was founded in March 2006.'},
+      {q:'What does Wi-Fi actually stand for?',options:['Wireless Fidelity','Wide Frequency','Wireless Fiber','Nothing - it is a brand name'],correct:3,explanation:"Wi-Fi doesn't stand for anything - it's just a brand name."},
+      {q:'Which company owns WhatsApp?',options:['Apple','Google','Meta','Microsoft'],correct:2,explanation:'Meta (Facebook) acquired WhatsApp in 2014.'},
+    ],
+  };
+
+  let qs=null;
+  if(s.includes('movie')||s.includes('film')||s.includes('tv')||s.includes('cinema')||s.includes('show'))qs=banks.movies;
+  else if(s.includes('game')||s.includes('gaming')||s.includes('video')||s.includes('minecraft')||s.includes('fortnite'))qs=banks.games;
+  else if(s.includes('sport')||s.includes('football')||s.includes('soccer')||s.includes('basketball')||s.includes('tennis')||s.includes('cricket')||s.includes('golf')||s.includes('olympic'))qs=banks.sports;
+  else if(s.includes('animal')||s.includes('nature')||s.includes('wildlife')||s.includes('creature')||s.includes('bird')||s.includes('fish'))qs=banks.animals;
+  else if(s.includes('music')||s.includes('song')||s.includes('band')||s.includes('artist')||s.includes('album')||s.includes('singer'))qs=banks.music;
+  else if(s.includes('food')||s.includes('drink')||s.includes('cuisine')||s.includes('cook')||s.includes('recipe')||s.includes('eat'))qs=banks.food;
+  else if(s.includes('science')||s.includes('space')||s.includes('biology')||s.includes('physics')||s.includes('chemistry')||s.includes('planet')||s.includes('earth'))qs=banks.science;
+  else if(s.includes('internet')||s.includes('meme')||s.includes('social')||s.includes('online')||s.includes('tech')||s.includes('web')||s.includes('app'))qs=banks.internet;
+  else{
+    // Random mix from all banks
+    const all=Object.values(banks).flat();
+    qs=all.sort(()=>Math.random()-.5).slice(0,10);
+  }
+  return [...qs].sort(()=>Math.random()-.5);
 }
 
 function showQ(){
